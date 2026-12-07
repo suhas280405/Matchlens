@@ -4,6 +4,7 @@ import { shortTeam } from '../lib/matchView';
 import './cached-analyst.css';
 import PlayerIntelligence from './PlayerIntelligence';
 import TacticalAnalysis from './TacticalAnalysis';
+import VisualAnalytics from './VisualAnalytics';
 
 function Section({ title, summary, children, open = false }) {
   return <details className="cache-section" open={open || undefined}>
@@ -47,10 +48,6 @@ export default function CachedAnalyst({ state, children }) {
   </div>;
 
   const twins = s.match_twins;
-  const inningsEvents = result.events.filter(e => e.innings === innings);
-  const overs = [...new Set(inningsEvents.map(e => e.over))].map(over => ({ over: over + 1,
-    runs: inningsEvents.filter(e => e.over === over).reduce((sum, e) => sum + e.runs, 0) }));
-  const maxOver = Math.max(1, ...overs.map(o => o.runs));
   const sourceLinks = item => item.source_ids?.map(id => <a key={id} href={result.sources[id]?.url} target="_blank" rel="noreferrer">{result.sources[id]?.title}</a>);
 
   return <div className="cache-frame">{!aligned && <div className="cache-loading cache-pending" role="status">{error || 'Updating analysis for this delivery…'}<button onClick={() => setRevision(v => v + 1)}>Refresh analysis</button></div>}<div className="cached-analyst" style={{ visibility: aligned ? 'visible' : 'hidden' }} inert={!aligned} aria-hidden={!aligned}>
@@ -74,9 +71,8 @@ export default function CachedAnalyst({ state, children }) {
     <Section title="Historical match twins" summary={twins ? `${twins.sample_matches} comparable chases` : 'Available during the chase'}>
       {twins ? <><Stats values={ [['Chases', twins.sample_matches], ['Chase success', twins.historical_chase_success_pct == null ? 'Small sample' : `${twins.historical_chase_success_pct}%`]]} /><p className="cache-note">Historical comparison, not live win probability. Window: ±12 balls, ±2 wickets, ±{twins.filters.runs_tolerance} runs.</p>{twins.examples.map(t => <div className="cache-twin" key={t.match_id}><strong>{shortTeam(t.batting_team)} vs {shortTeam(t.bowling_team)} · {t.date.slice(0, 4)}</strong><p>{t.runs_needed} off {t.balls_remaining} · {t.wickets} down</p><small>{t.chase_won ? 'Chase completed' : 'Target defended'}</small></div>)}</> : <p className="cache-note">Comparable chase situations appear once a chase is in progress.</p>}
     </Section>
-    <Section title="Scoring pattern" summary={`${shortTeam(s.batting_team)} · this innings`}>
-      <div className="cache-bars" role="img" aria-label={overs.map(o => `Over ${o.over}: ${o.runs} runs`).join('; ')}>{overs.map(o => <div key={o.over} title={`Over ${o.over}: ${o.runs} runs`}><span>{o.runs}</span><i style={{ height: `${Math.max(2, o.runs / maxOver * 70)}px` }} /><small>{o.over}</small></div>)}</div>
-      <p className="cache-note">Runs by over · the current over may be incomplete.</p>
+    <Section title="Visual analytics" summary="Progression · rates · partnerships · phases">
+      <VisualAnalytics key={matchId} data={result} />
     </Section>
     <Section title="Match conditions" summary="Pitch · weather · toss">
       {Object.entries(result.conditions).map(([key, item]) => <div className="cache-condition" key={key}><strong>{item.label}</strong><small>{item.status === 'tactical_interpretation' ? 'Analyst interpretation' : 'Published pre-match expectation'}</small><p>{item.summary}</p>{sourceLinks(item)}</div>)}
