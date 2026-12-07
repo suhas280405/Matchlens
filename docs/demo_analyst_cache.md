@@ -32,7 +32,9 @@ The entry at delivery 238 is **RCB 149/7, needing 18 from 12**. Bumrah has six q
 
 `GET /api/matches/current/analyst-cache` returns context for the selected match at the current replay position. It includes the snapshot, visible delivery events, known participants, historical records, conditions, sources, definitions and computed hypothetical equations. Future Impact Player changes and post-match interviews are withheld. A selected match without a prepared cache returns 404 rather than reusing RCB–MI data.
 
-This prepares the data and endpoint; the Analyst interface still needs to consume them. Existing Analyst cards retain their existing data paths until that UI work is done. Two further demo matches can receive their own cache files once selected; their data is not prepared yet.
+The featured match's Analyst interface consumes this endpoint. It includes bowling resources, contextual player records and matchups, historical twins, conditions, scoring patterns and simple next-over scenarios. Existing Analyst tools remain accessible in a disclosure, and other matches use the original Analyst view. Two further demo matches can receive their own cache files once selected; their data is not prepared yet.
+
+Player exploration follows the surviving batter by default. Selecting a player pins that exploration until **Follow live players** is chosen. Opponent records distinguish the current franchise from all franchises; phase breakdowns explicitly cover all franchises. Recent appearances include dates and opponents, with five shown initially and up to ten on request. Matchup selection is linked to the selected player's batting or bowling role.
 
 ## Sources and labels
 
@@ -48,4 +50,6 @@ Match Twin uses full-length, unrevised, untied chases with a recorded winner, fr
 
 ## Verification
 
-Cache checks cover the Rohit–RCB and Rohit–Bhuvneshwar examples, date cutoffs, hidden future substitutes and interviews, the 18-over entry, remaining bowling quotas, explicit synthetic labels, and selected-match API behaviour. The existing backend regression suite also passes. No frontend changes or paid API calls are part of this step.
+Cache checks cover the Rohit–RCB and Rohit–Bhuvneshwar examples, date cutoffs, hidden future substitutes and interviews, the 18-over entry, remaining bowling quotas, explicit synthetic labels, and selected-match API behaviour. The existing backend regression suite passed during the cache integration.
+
+The contextual player UI was checked in Chrome on 7 December 2026: Rohit's MI-only RCB record (648 runs, 454 balls) changes to the all-franchise record (867 runs, 632 balls); phase rows retain their explicit scope; the Bhuvneshwar pairing shows 96 runs from 72 balls and one bowler dismissal. Selecting an uncovered pairing shows an empty state. Last-five/last-ten expansion, batting/bowling selection, following live players, advancing deliveries, seeking to the death overs, and returning to Normal Mode were exercised. Pinned player/matchup selections survive delivery updates and seeks; preserving layout during refresh also avoids a scroll reset. Switching through the library to the uncached GT–RCB final shows the original Analyst tools, and returning to RCB–MI restores the featured cache at 149/7. Production build and targeted frontend lint pass. No new automated test suite or paid AI calls were needed for this UI step. Mobile device emulation and AI answer quality were not checked in this stage.

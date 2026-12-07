@@ -34,3 +34,29 @@
 .cache-bars { display: flex; align-items: flex-end; gap: 3px; min-height: 115px; }
 .cache-bars > div { flex: 1; min-width: 0; display: flex; align-items: center; flex-direction: column; font-size: 9px; }
 .cache-bars i { display: block; background: #22d3ee; width: 100%; border-radius: 2px 2px 0 0; }
+.player-context-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; color: #a5b4c8; font-size: 12px; }
+.player-context-head button, .player-more { min-height: 44px; padding: 8px; border: 1px solid #3a4960; border-radius: 6px; color: #67e8f9; background: #152136; cursor: pointer; }
+.player-quick { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.player-quick button, .player-role button { min-height: 44px; padding: 8px 10px; border: 1px solid #3a4960; border-radius: 7px; color: #bac8da; background: #111c2e; cursor: pointer; font: inherit; }
+.player-quick button { flex: 1 1 100px; text-align: left; }
+.player-quick small { display: block; }
+.player-quick [aria-pressed="true"], .player-role [aria-pressed="true"] { border-color: #67e8f9; background: #163347; color: #e2faff; }
+.player-identity { padding: 12px; border-left: 2px solid #22d3ee; background: #121f32; margin: 12px 0; }
+.player-identity h3 { font-size: 17px; margin: 0; }
+.player-identity p { margin: 3px 0; }
+.player-role { display: flex; gap: 8px; }
+.player-role button { flex: 1; }
+.cached-analyst h4 { font-size: 13px; margin: 18px 0 6px; }
+.player-empty { padding: 12px; border: 1px dashed #3a4960; border-radius: 6px; color: #bac8da; }
+.player-phases { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+.player-phases caption { text-align: left; color: #a5b4c8; padding-bottom: 8px; }
+.player-phases th, .player-phases td { text-align: left; padding: 10px 3px; border-bottom: 1px solid #283449; }
+.player-phases th { font-weight: 500; }
+.player-recent { padding: 0; margin: 8px 0; list-style: none; }
+.player-recent li { padding: 8px 0; border-bottom: 1px solid #283449; }
+.player-recent li > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.player-recent strong { font-variant-numeric: tabular-nums; }
+.player-recent small { display: block; margin-top: 2px; }
+.player-duel { border-top: 1px solid #3a4960; margin-top: 18px; }
+.cache-frame { position: relative; }
+.cache-pending { position: absolute; inset: 0 0 auto; }
