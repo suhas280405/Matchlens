@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { History, Swords, User, Activity, ChevronDown, ChevronRight } from 'lucide-react';
-import { shortTeam } from '../lib/matchView';
+import { shortTeam } from '../lib/matchView';import CachedAnalyst from './CachedAnalyst';
 
 function Accordion({ id, title, icon, summary, openId, setOpenId, children }) {
   const open = openId === id;
@@ -61,7 +61,7 @@ function PlayerTab({ player, kind }) {
   );
 }
 
-export default function AnalystFeed({ state, matchTwin, h2h }) {
+function LegacyAnalystFeed({ state, matchTwin, h2h }) {
   const [openId, setOpenId] = useState('twin');
   const [playerTab, setPlayerTab] = useState('striker');
 
@@ -229,4 +229,4 @@ export default function AnalystFeed({ state, matchTwin, h2h }) {
       </Accordion>
     </>
   );
-}
+}export default function AnalystFeed(props) {  return <CachedAnalyst state={props.state}><LegacyAnalystFeed {...props} /></CachedAnalyst>;}

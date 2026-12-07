@@ -71,6 +71,10 @@ export async function fetchMatchTwin() {
   return request("/api/matches/current/match-twin");
 }
 
+export async function fetchAnalystCache(signal) {
+  return request('/api/matches/current/analyst-cache', { signal });
+}
+
 export async function fetchHeadToHead(batter, bowler) {
   if (!batter || !bowler) return null;
   return request(
