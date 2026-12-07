@@ -1,23 +1,23 @@
 import React from 'react';
 import {
   ballChipClass,
+  chasePressure,
   displayBall,
   equationText,
   isChase,
   lastBalls,
   oversLabel,
+  pressureLabel,
   shortTeam,
-  winProbability,
 } from '../lib/matchView';
 
 export default function ScoreBug({ state }) {
   if (!state) return null;
 
   const chase = isChase(state);
-  const batPct = winProbability(state);
+  const pressure = chasePressure(state);
   const balls = lastBalls(state, 6);
   const batting = shortTeam(state.batting_team);
-  const bowling = shortTeam(state.bowling_team);
 
   return (
     <div className="score-bug">
@@ -31,23 +31,24 @@ export default function ScoreBug({ state }) {
 
       <div className="bug-eq">{equationText(state)}</div>
 
-      {chase && batPct != null && (
+      {state.status === 'COMPLETED' && state.winner && (
+        <div className="bug-result">Match complete · {state.winner} won</div>
+      )}
+
+      {chase && pressure != null && (
         <div className="bug-win">
           <div className="bug-win-labels">
             <span className="bug-win-side">
-              <strong>{batPct}%</strong> {batting}
+              <strong>{pressure}</strong>/100 chase pressure
             </span>
-            <span className="bug-win-side right">
-              {bowling} <strong>{100 - batPct}%</strong>
-            </span>
+            <span className="bug-win-side right">{pressureLabel(pressure)}</span>
           </div>
           <div
             className="bug-win-track"
             role="img"
-            aria-label={`${batting} win probability ${batPct} percent, ${bowling} ${100 - batPct} percent`}
+            aria-label={`Chase pressure for ${batting} ${pressure} out of 100, ${pressureLabel(pressure)}. A heuristic index, not a win probability.`}
           >
-            <span className="bug-win-fill bat" style={{ width: `${batPct}%` }} />
-            <span className="bug-win-fill bowl" style={{ width: `${100 - batPct}%` }} />
+            <span className="bug-win-fill bat" style={{ width: `${pressure}%` }} />
           </div>
         </div>
       )}

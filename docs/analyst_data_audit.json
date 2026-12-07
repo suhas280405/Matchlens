@@ -1,0 +1,1729 @@
+{
+  "generated_at_utc": "2026-12-07T07:02:50.877510+00:00",
+  "scope": "Local files only; not an independent verification of every source scorecard",
+  "database": "backend\\data\\ipl.duckdb",
+  "database_sha256": "dbc4655aedb7dba09fe9dfe304534b071a122b12a62a3de02eca7fb27e3aff80",
+  "raw_manifest_sha256": "0ebc314d6ba285f725b658287e1e986f24be851f0b867a94c2fb1a3988b0ec5e",
+  "tables": {
+    "chase_checkpoints": {
+      "rows": 12754,
+      "columns": [
+        "checkpoint_id",
+        "match_id",
+        "season",
+        "match_date",
+        "venue",
+        "batting_team",
+        "bowling_team",
+        "winner",
+        "chase_won",
+        "target_runs",
+        "over_num",
+        "ball_num",
+        "balls_remaining",
+        "current_runs",
+        "current_wickets",
+        "runs_needed",
+        "crr",
+        "rrr"
+      ]
+    },
+    "deliveries": {
+      "rows": 163532,
+      "columns": [
+        "delivery_id",
+        "match_id",
+        "innings",
+        "batting_team",
+        "bowling_team",
+        "over_num",
+        "ball_num",
+        "legal_ball_num",
+        "batter",
+        "bowler",
+        "non_striker",
+        "runs_batter",
+        "runs_extras",
+        "runs_total",
+        "extra_type",
+        "is_wicket",
+        "player_dismissed",
+        "dismissal_kind",
+        "fielders",
+        "innings_runs_after",
+        "innings_wickets_after"
+      ]
+    },
+    "matches": {
+      "rows": 1243,
+      "columns": [
+        "match_id",
+        "season",
+        "match_date",
+        "venue",
+        "city",
+        "team1",
+        "team2",
+        "toss_winner",
+        "toss_decision",
+        "winner",
+        "win_by_runs",
+        "win_by_wickets",
+        "player_of_match",
+        "is_super_over"
+      ]
+    },
+    "player_matchups": {
+      "rows": 18599,
+      "columns": [
+        "batter",
+        "bowler",
+        "balls_faced",
+        "runs_scored",
+        "dismissals",
+        "dot_balls",
+        "fours",
+        "sixes",
+        "strike_rate"
+      ]
+    },
+    "venue_averages": {
+      "rows": 38,
+      "columns": [
+        "venue",
+        "total_matches",
+        "avg_1st_innings_score"
+      ]
+    }
+  },
+  "coverage": {
+    "catalog_matches": 1243,
+    "raw_files": 1243,
+    "db_matches_with_deliveries": 685,
+    "raw_deliveries": 295732,
+    "db_deliveries": 163532,
+    "duplicate_db_delivery_coordinates": 0,
+    "raw_missing_from_catalog": [],
+    "catalog_without_raw": [],
+    "catalog_date_range": [
+      "2008-04-18",
+      "2026-05-31"
+    ]
+  },
+  "season_coverage": {
+    "2007/08": {
+      "raw_matches": 58,
+      "db_matches_with_deliveries": 19,
+      "db_deliveries": 4398,
+      "raw_deliveries": 13489
+    },
+    "2009": {
+      "raw_matches": 57,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 13606
+    },
+    "2009/10": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 14498
+    },
+    "2011": {
+      "raw_matches": 73,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 17013
+    },
+    "2012": {
+      "raw_matches": 74,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 17767
+    },
+    "2013": {
+      "raw_matches": 76,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 18177
+    },
+    "2014": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 14300
+    },
+    "2015": {
+      "raw_matches": 59,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 13652
+    },
+    "2016": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 0,
+      "db_deliveries": 0,
+      "raw_deliveries": 14096
+    },
+    "2017": {
+      "raw_matches": 59,
+      "db_matches_with_deliveries": 59,
+      "db_deliveries": 13862,
+      "raw_deliveries": 13862
+    },
+    "2018": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 60,
+      "db_deliveries": 14286,
+      "raw_deliveries": 14286
+    },
+    "2019": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 60,
+      "db_deliveries": 14312,
+      "raw_deliveries": 14312
+    },
+    "2020/21": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 60,
+      "db_deliveries": 14559,
+      "raw_deliveries": 14559
+    },
+    "2021": {
+      "raw_matches": 60,
+      "db_matches_with_deliveries": 60,
+      "db_deliveries": 14425,
+      "raw_deliveries": 14425
+    },
+    "2022": {
+      "raw_matches": 74,
+      "db_matches_with_deliveries": 74,
+      "db_deliveries": 17912,
+      "raw_deliveries": 17912
+    },
+    "2023": {
+      "raw_matches": 74,
+      "db_matches_with_deliveries": 74,
+      "db_deliveries": 17863,
+      "raw_deliveries": 17863
+    },
+    "2024": {
+      "raw_matches": 71,
+      "db_matches_with_deliveries": 71,
+      "db_deliveries": 17103,
+      "raw_deliveries": 17103
+    },
+    "2025": {
+      "raw_matches": 74,
+      "db_matches_with_deliveries": 74,
+      "db_deliveries": 17285,
+      "raw_deliveries": 17285
+    },
+    "2026": {
+      "raw_matches": 74,
+      "db_matches_with_deliveries": 74,
+      "db_deliveries": 17527,
+      "raw_deliveries": 17527
+    }
+  },
+  "raw_metadata": {
+    "matches_with_players": 1243,
+    "matches_with_registry": 1243,
+    "matches_with_toss": 1243,
+    "matches_with_venue": 1243,
+    "matches_with_missing": 0,
+    "matches_with_supersubs": 0,
+    "matches_without_winner": 25,
+    "super_over_innings": 34,
+    "innings_with_powerplays": 2480,
+    "innings_with_miscounted_overs": 8,
+    "innings_with_target": 1237,
+    "deliveries_with_multiple_extra_types": 28,
+    "deliveries_with_replacements": 585,
+    "deliveries_with_multiple_wickets": 0,
+    "deliveries_with_non_boundary_runs": 29
+  },
+  "raw_format_versions": {
+    "1.2.0": 1243
+  },
+  "raw_field_presence": {
+    "info": {
+      "balls_per_over": 1243,
+      "city": 1192,
+      "dates": 1243,
+      "event": 1243,
+      "gender": 1243,
+      "match_type": 1243,
+      "officials": 1243,
+      "outcome": 1243,
+      "overs": 1243,
+      "player_of_match": 1234,
+      "players": 1243,
+      "registry": 1243,
+      "season": 1243,
+      "team_type": 1243,
+      "teams": 1243,
+      "toss": 1243,
+      "venue": 1243
+    },
+    "innings": {
+      "team": 2514,
+      "overs": 2514,
+      "powerplays": 2480,
+      "target": 1237,
+      "super_over": 34,
+      "miscounted_overs": 8,
+      "absent_hurt": 6
+    },
+    "delivery": {
+      "actual_delivery": 295732,
+      "batter": 295732,
+      "bowler": 295732,
+      "non_striker": 295732,
+      "runs": 295732,
+      "extras": 16227,
+      "wickets": 14705,
+      "replacements": 585,
+      "review": 990
+    }
+  },
+  "replacement_reasons": {
+    "injury": 51,
+    "excluded - high full pitched balls": 10,
+    "impact_player": 557,
+    "concussion_substitute": 6
+  },
+  "reconciliation": {
+    "matches_without_any_db_deliveries": [
+      "336001",
+      "336002",
+      "336003",
+      "336004",
+      "336005",
+      "336006",
+      "336007",
+      "336008",
+      "336009",
+      "336010",
+      "336011",
+      "336012",
+      "336013",
+      "336014",
+      "336015",
+      "336016",
+      "336017",
+      "336018",
+      "336019",
+      "336020",
+      "336021",
+      "336022",
+      "336023",
+      "336024",
+      "336025",
+      "336026",
+      "336027",
+      "336028",
+      "336029",
+      "336031",
+      "336032",
+      "336033",
+      "336034",
+      "336035",
+      "336036",
+      "336037",
+      "336038",
+      "336039",
+      "336040",
+      "392181",
+      "392182",
+      "392183",
+      "392184",
+      "392185",
+      "392186",
+      "392188",
+      "392189",
+      "392190",
+      "392191",
+      "392192",
+      "392194",
+      "392195",
+      "392196",
+      "392197",
+      "392198",
+      "392199",
+      "392200",
+      "392201",
+      "392202",
+      "392203",
+      "392204",
+      "392205",
+      "392206",
+      "392207",
+      "392208",
+      "392209",
+      "392210",
+      "392211",
+      "392212",
+      "392213",
+      "392214",
+      "392215",
+      "392216",
+      "392217",
+      "392218",
+      "392219",
+      "392220",
+      "392221",
+      "392222",
+      "392223",
+      "392224",
+      "392225",
+      "392226",
+      "392227",
+      "392228",
+      "392229",
+      "392230",
+      "392231",
+      "392232",
+      "392233",
+      "392234",
+      "392235",
+      "392236",
+      "392237",
+      "392238",
+      "392239",
+      "419106",
+      "419107",
+      "419108",
+      "419109",
+      "419110",
+      "419111",
+      "419112",
+      "419113",
+      "419114",
+      "419115",
+      "419116",
+      "419117",
+      "419118",
+      "419119",
+      "419120",
+      "419121",
+      "419122",
+      "419123",
+      "419124",
+      "419125",
+      "419126",
+      "419127",
+      "419128",
+      "419129",
+      "419130",
+      "419131",
+      "419132",
+      "419133",
+      "419134",
+      "419135",
+      "419136",
+      "419137",
+      "419138",
+      "419139",
+      "419140",
+      "419141",
+      "419142",
+      "419143",
+      "419144",
+      "419145",
+      "419146",
+      "419147",
+      "419148",
+      "419149",
+      "419150",
+      "419151",
+      "419152",
+      "419153",
+      "419154",
+      "419155",
+      "419156",
+      "419157",
+      "419158",
+      "419159",
+      "419160",
+      "419161",
+      "419162",
+      "419163",
+      "419164",
+      "419165",
+      "501198",
+      "501199",
+      "501200",
+      "501201",
+      "501202",
+      "501203",
+      "501204",
+      "501205",
+      "501206",
+      "501207",
+      "501208",
+      "501209",
+      "501210",
+      "501211",
+      "501212",
+      "501213",
+      "501214",
+      "501215",
+      "501216",
+      "501218",
+      "501219",
+      "501220",
+      "501221",
+      "501222",
+      "501223",
+      "501224",
+      "501225",
+      "501226",
+      "501227",
+      "501228",
+      "501229",
+      "501230",
+      "501231",
+      "501232",
+      "501233",
+      "501234",
+      "501235",
+      "501236",
+      "501237",
+      "501238",
+      "501239",
+      "501240",
+      "501241",
+      "501242",
+      "501243",
+      "501244",
+      "501245",
+      "501246",
+      "501247",
+      "501248",
+      "501249",
+      "501250",
+      "501251",
+      "501252",
+      "501253",
+      "501254",
+      "501255",
+      "501256",
+      "501257",
+      "501258",
+      "501259",
+      "501260",
+      "501261",
+      "501262",
+      "501263",
+      "501264",
+      "501265",
+      "501266",
+      "501267",
+      "501268",
+      "501269",
+      "501270",
+      "501271",
+      "548306",
+      "548307",
+      "548308",
+      "548309",
+      "548310",
+      "548311",
+      "548312",
+      "548313",
+      "548314",
+      "548315",
+      "548316",
+      "548317",
+      "548318",
+      "548319",
+      "548320",
+      "548321",
+      "548322",
+      "548323",
+      "548324",
+      "548325",
+      "548326",
+      "548327",
+      "548328",
+      "548329",
+      "548330",
+      "548331",
+      "548332",
+      "548333",
+      "548334",
+      "548335",
+      "548336",
+      "548337",
+      "548339",
+      "548341",
+      "548342",
+      "548343",
+      "548344",
+      "548345",
+      "548346",
+      "548347",
+      "548348",
+      "548349",
+      "548350",
+      "548351",
+      "548352",
+      "548353",
+      "548354",
+      "548355",
+      "548356",
+      "548357",
+      "548358",
+      "548359",
+      "548360",
+      "548361",
+      "548362",
+      "548363",
+      "548364",
+      "548365",
+      "548366",
+      "548367",
+      "548368",
+      "548369",
+      "548370",
+      "548371",
+      "548372",
+      "548373",
+      "548374",
+      "548375",
+      "548376",
+      "548377",
+      "548378",
+      "548379",
+      "548380",
+      "548381",
+      "597998",
+      "597999",
+      "598000",
+      "598001",
+      "598002",
+      "598003",
+      "598004",
+      "598005",
+      "598006",
+      "598007",
+      "598008",
+      "598009",
+      "598010",
+      "598011",
+      "598012",
+      "598013",
+      "598014",
+      "598015",
+      "598016",
+      "598017",
+      "598018",
+      "598019",
+      "598020",
+      "598021",
+      "598022",
+      "598023",
+      "598024",
+      "598025",
+      "598026",
+      "598027",
+      "598028",
+      "598029",
+      "598030",
+      "598031",
+      "598032",
+      "598033",
+      "598034",
+      "598035",
+      "598036",
+      "598037",
+      "598038",
+      "598039",
+      "598040",
+      "598041",
+      "598042",
+      "598043",
+      "598044",
+      "598045",
+      "598046",
+      "598047",
+      "598048",
+      "598049",
+      "598050",
+      "598051",
+      "598052",
+      "598053",
+      "598054",
+      "598055",
+      "598056",
+      "598057",
+      "598058",
+      "598059",
+      "598060",
+      "598061",
+      "598062",
+      "598063",
+      "598064",
+      "598065",
+      "598066",
+      "598067",
+      "598068",
+      "598069",
+      "598070",
+      "598071",
+      "598072",
+      "598073",
+      "729279",
+      "729281",
+      "729283",
+      "729285",
+      "729287",
+      "729289",
+      "729291",
+      "729293",
+      "729295",
+      "729297",
+      "729299",
+      "729301",
+      "729303",
+      "729305",
+      "729307",
+      "729309",
+      "729311",
+      "729313",
+      "729315",
+      "729317",
+      "733971",
+      "733973",
+      "733975",
+      "733977",
+      "733979",
+      "733981",
+      "733983",
+      "733985",
+      "733987",
+      "733989",
+      "733991",
+      "733993",
+      "733995",
+      "733997",
+      "733999",
+      "734001",
+      "734003",
+      "734005",
+      "734007",
+      "734009",
+      "734011",
+      "734013",
+      "734015",
+      "734017",
+      "734019",
+      "734021",
+      "734023",
+      "734025",
+      "734027",
+      "734029",
+      "734031",
+      "734033",
+      "734035",
+      "734037",
+      "734039",
+      "734041",
+      "734043",
+      "734045",
+      "734047",
+      "734049",
+      "829705",
+      "829707",
+      "829709",
+      "829711",
+      "829713",
+      "829715",
+      "829717",
+      "829719",
+      "829721",
+      "829723",
+      "829725",
+      "829727",
+      "829729",
+      "829731",
+      "829733",
+      "829735",
+      "829737",
+      "829739",
+      "829741",
+      "829743",
+      "829745",
+      "829747",
+      "829749",
+      "829751",
+      "829753",
+      "829757",
+      "829759",
+      "829761",
+      "829763",
+      "829765",
+      "829767",
+      "829769",
+      "829771",
+      "829773",
+      "829775",
+      "829777",
+      "829779",
+      "829781",
+      "829783",
+      "829785",
+      "829787",
+      "829789",
+      "829791",
+      "829793",
+      "829795",
+      "829797",
+      "829799",
+      "829801",
+      "829803",
+      "829805",
+      "829807",
+      "829809",
+      "829811",
+      "829813",
+      "829815",
+      "829817",
+      "829819",
+      "829821",
+      "829823",
+      "980901",
+      "980903",
+      "980905",
+      "980907",
+      "980909",
+      "980911",
+      "980913",
+      "980915",
+      "980917",
+      "980919",
+      "980921",
+      "980923",
+      "980925",
+      "980927",
+      "980929",
+      "980931",
+      "980933",
+      "980935",
+      "980937",
+      "980939",
+      "980941",
+      "980943",
+      "980945",
+      "980947",
+      "980949",
+      "980951",
+      "980953",
+      "980955",
+      "980957",
+      "980959",
+      "980961",
+      "980963",
+      "980965",
+      "980967",
+      "980969",
+      "980971",
+      "980973",
+      "980975",
+      "980977",
+      "980979",
+      "980981",
+      "980983",
+      "980985",
+      "980987",
+      "980989",
+      "980991",
+      "980993",
+      "980995",
+      "980997",
+      "980999",
+      "981001",
+      "981003",
+      "981005",
+      "981007",
+      "981009",
+      "981011",
+      "981013",
+      "981015",
+      "981017",
+      "981019"
+    ],
+    "matches_with_partial_or_extra_db_delivery_keys": [
+      {
+        "match_id": "336000",
+        "raw_deliveries": 249,
+        "db_deliveries": 137,
+        "missing_keys": 112,
+        "extra_keys": 0
+      }
+    ],
+    "matches_with_core_value_mismatches": [
+      {
+        "match_id": "1178407",
+        "unequal_rows": 24
+      },
+      {
+        "match_id": "1216497",
+        "unequal_rows": 96
+      },
+      {
+        "match_id": "1216500",
+        "unequal_rows": 46
+      },
+      {
+        "match_id": "1216510",
+        "unequal_rows": 66
+      },
+      {
+        "match_id": "1216511",
+        "unequal_rows": 14
+      },
+      {
+        "match_id": "1216527",
+        "unequal_rows": 97
+      },
+      {
+        "match_id": "1304065",
+        "unequal_rows": 60
+      },
+      {
+        "match_id": "1304080",
+        "unequal_rows": 77
+      },
+      {
+        "match_id": "1304111",
+        "unequal_rows": 80
+      },
+      {
+        "match_id": "1359480",
+        "unequal_rows": 7
+      },
+      {
+        "match_id": "1359482",
+        "unequal_rows": 11
+      },
+      {
+        "match_id": "1359493",
+        "unequal_rows": 70
+      },
+      {
+        "match_id": "1359495",
+        "unequal_rows": 62
+      },
+      {
+        "match_id": "1359512",
+        "unequal_rows": 29
+      },
+      {
+        "match_id": "1359528",
+        "unequal_rows": 27
+      },
+      {
+        "match_id": "1359537",
+        "unequal_rows": 10
+      },
+      {
+        "match_id": "1370350",
+        "unequal_rows": 4
+      },
+      {
+        "match_id": "1422131",
+        "unequal_rows": 96
+      },
+      {
+        "match_id": "1422134",
+        "unequal_rows": 20
+      },
+      {
+        "match_id": "1422139",
+        "unequal_rows": 93
+      },
+      {
+        "match_id": "1426274",
+        "unequal_rows": 29
+      },
+      {
+        "match_id": "1426285",
+        "unequal_rows": 99
+      },
+      {
+        "match_id": "1426298",
+        "unequal_rows": 89
+      },
+      {
+        "match_id": "1473439",
+        "unequal_rows": 19
+      },
+      {
+        "match_id": "1473500",
+        "unequal_rows": 107
+      },
+      {
+        "match_id": "1485779",
+        "unequal_rows": 37
+      }
+    ],
+    "mismatch_examples": {
+      "value_mismatches": [
+        {
+          "match_id": "1178407",
+          "key": [
+            1,
+            16,
+            2
+          ],
+          "raw": [
+            "DA Miller",
+            "JC Archer",
+            "KL Rahul",
+            0,
+            4,
+            4,
+            97
+          ],
+          "db": [
+            "DA Miller",
+            "JC Archer",
+            "KL Rahul",
+            0,
+            4,
+            4,
+            98
+          ]
+        },
+        {
+          "match_id": "1178407",
+          "key": [
+            1,
+            16,
+            3
+          ],
+          "raw": [
+            "KL Rahul",
+            "JC Archer",
+            "DA Miller",
+            0,
+            0,
+            0,
+            98
+          ],
+          "db": [
+            "KL Rahul",
+            "JC Archer",
+            "DA Miller",
+            0,
+            0,
+            0,
+            99
+          ]
+        },
+        {
+          "match_id": "1216497",
+          "key": [
+            2,
+            4,
+            6
+          ],
+          "raw": [
+            "RR Pant",
+            "M Prasidh Krishna",
+            "SS Iyer",
+            0,
+            2,
+            2,
+            28
+          ],
+          "db": [
+            "RR Pant",
+            "M Prasidh Krishna",
+            "SS Iyer",
+            0,
+            2,
+            2,
+            29
+          ]
+        },
+        {
+          "match_id": "1216497",
+          "key": [
+            2,
+            4,
+            7
+          ],
+          "raw": [
+            "SS Iyer",
+            "M Prasidh Krishna",
+            "RR Pant",
+            1,
+            0,
+            1,
+            29
+          ],
+          "db": [
+            "SS Iyer",
+            "M Prasidh Krishna",
+            "RR Pant",
+            1,
+            0,
+            1,
+            30
+          ]
+        },
+        {
+          "match_id": "1216500",
+          "key": [
+            1,
+            18,
+            5
+          ],
+          "raw": [
+            "AR Patel",
+            "AJ Tye",
+            "HV Patel",
+            0,
+            5,
+            5,
+            111
+          ],
+          "db": [
+            "AR Patel",
+            "AJ Tye",
+            "HV Patel",
+            0,
+            5,
+            5,
+            112
+          ]
+        },
+        {
+          "match_id": "1216500",
+          "key": [
+            1,
+            18,
+            6
+          ],
+          "raw": [
+            "AR Patel",
+            "AJ Tye",
+            "HV Patel",
+            6,
+            0,
+            6,
+            112
+          ],
+          "db": [
+            "AR Patel",
+            "AJ Tye",
+            "HV Patel",
+            6,
+            0,
+            6,
+            113
+          ]
+        },
+        {
+          "match_id": "1216510",
+          "key": [
+            1,
+            9,
+            4
+          ],
+          "raw": [
+            "KL Rahul",
+            "UT Yadav",
+            "N Pooran",
+            0,
+            3,
+            3,
+            56
+          ],
+          "db": [
+            "KL Rahul",
+            "UT Yadav",
+            "N Pooran",
+            0,
+            3,
+            3,
+            57
+          ]
+        },
+        {
+          "match_id": "1216510",
+          "key": [
+            1,
+            9,
+            5
+          ],
+          "raw": [
+            "KL Rahul",
+            "UT Yadav",
+            "N Pooran",
+            6,
+            0,
+            6,
+            57
+          ],
+          "db": [
+            "KL Rahul",
+            "UT Yadav",
+            "N Pooran",
+            6,
+            0,
+            6,
+            58
+          ]
+        },
+        {
+          "match_id": "1216511",
+          "key": [
+            1,
+            18,
+            1
+          ],
+          "raw": [
+            "HH Pandya",
+            "JC Archer",
+            "SA Yadav",
+            0,
+            5,
+            5,
+            108
+          ],
+          "db": [
+            "HH Pandya",
+            "JC Archer",
+            "SA Yadav",
+            0,
+            5,
+            5,
+            109
+          ]
+        },
+        {
+          "match_id": "1216511",
+          "key": [
+            1,
+            18,
+            2
+          ],
+          "raw": [
+            "HH Pandya",
+            "JC Archer",
+            "SA Yadav",
+            2,
+            0,
+            2,
+            109
+          ],
+          "db": [
+            "HH Pandya",
+            "JC Archer",
+            "SA Yadav",
+            2,
+            0,
+            2,
+            110
+          ]
+        }
+      ]
+    },
+    "unequal_field_counts": {
+      "legal_ball_num": 1369
+    },
+    "compared_core_fields": [
+      "batter",
+      "bowler",
+      "non_striker",
+      "runs_batter",
+      "runs_extras",
+      "runs_total",
+      "legal_ball_num"
+    ],
+    "sample_file_parity": [
+      {
+        "match_id": "1181768",
+        "semantic_match": true
+      },
+      {
+        "match_id": "1370353",
+        "semantic_match": true
+      },
+      {
+        "match_id": "1529297",
+        "semantic_match": true
+      }
+    ]
+  },
+  "special_cases": {
+    "shortened_target_match_ids": [
+      "1082648",
+      "1136566",
+      "1136578",
+      "1136592",
+      "1178424",
+      "1359476",
+      "1370353",
+      "1426298",
+      "1473471",
+      "1473493",
+      "1527686",
+      "1529293",
+      "336010",
+      "336012",
+      "336022",
+      "336025",
+      "392183",
+      "392186",
+      "392214",
+      "501215",
+      "501245",
+      "501255",
+      "548307",
+      "598068",
+      "733971",
+      "733993",
+      "829743",
+      "829771",
+      "829803",
+      "829807",
+      "980943",
+      "980989",
+      "980997",
+      "980999"
+    ],
+    "target_not_first_innings_plus_one_match_ids": [
+      "1082648",
+      "1136566",
+      "1136578",
+      "1136592",
+      "1359476",
+      "1370353",
+      "1473493",
+      "1529293",
+      "336022",
+      "336025",
+      "392183",
+      "392186",
+      "392214",
+      "501215",
+      "501245",
+      "501255",
+      "733993",
+      "829743",
+      "829807",
+      "980943",
+      "980989",
+      "980997",
+      "980999"
+    ]
+  },
+  "checkpoint_integrity": {
+    "target_disagreements": [
+      {
+        "match_id": "1082648",
+        "recorded_target": 48,
+        "database_targets": [
+          129
+        ],
+        "rows": 6
+      },
+      {
+        "match_id": "1136566",
+        "recorded_target": 71,
+        "database_targets": [
+          154
+        ],
+        "rows": 6
+      },
+      {
+        "match_id": "1136578",
+        "recorded_target": 125,
+        "database_targets": [
+          192
+        ],
+        "rows": 12
+      },
+      {
+        "match_id": "1136592",
+        "recorded_target": 151,
+        "database_targets": [
+          197
+        ],
+        "rows": 12
+      },
+      {
+        "match_id": "1359476",
+        "recorded_target": 154,
+        "database_targets": [
+          192
+        ],
+        "rows": 16
+      },
+      {
+        "match_id": "1370353",
+        "recorded_target": 171,
+        "database_targets": [
+          215
+        ],
+        "rows": 15
+      },
+      {
+        "match_id": "1473493",
+        "recorded_target": 147,
+        "database_targets": [
+          156
+        ],
+        "rows": 19
+      },
+      {
+        "match_id": "1529293",
+        "recorded_target": 213,
+        "database_targets": [
+          210
+        ],
+        "rows": 19
+      }
+    ],
+    "shortened_chases": [
+      {
+        "match_id": "1082648",
+        "recorded_overs": 6,
+        "rows": 6
+      },
+      {
+        "match_id": "1136566",
+        "recorded_overs": 6,
+        "rows": 6
+      },
+      {
+        "match_id": "1136578",
+        "recorded_overs": 13,
+        "rows": 12
+      },
+      {
+        "match_id": "1136592",
+        "recorded_overs": 12,
+        "rows": 12
+      },
+      {
+        "match_id": "1178424",
+        "recorded_overs": 5,
+        "rows": 4
+      },
+      {
+        "match_id": "1359476",
+        "recorded_overs": 16,
+        "rows": 16
+      },
+      {
+        "match_id": "1370353",
+        "recorded_overs": 15,
+        "rows": 15
+      },
+      {
+        "match_id": "1426298",
+        "recorded_overs": 16,
+        "rows": 16
+      },
+      {
+        "match_id": "1473471",
+        "recorded_overs": 14,
+        "rows": 13
+      },
+      {
+        "match_id": "1473493",
+        "recorded_overs": 19,
+        "rows": 19
+      },
+      {
+        "match_id": "1527686",
+        "recorded_overs": 11,
+        "rows": 11
+      },
+      {
+        "match_id": "1529293",
+        "recorded_overs": 19,
+        "rows": 19
+      }
+    ],
+    "without_recorded_winner": [
+      {
+        "match_id": "1082625",
+        "outcome": {
+          "eliminator": "Mumbai Indians",
+          "result": "tie"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1175365",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Delhi Capitals"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1178424",
+        "outcome": {
+          "result": "no result"
+        },
+        "rows": 4
+      },
+      {
+        "match_id": "1178426",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Mumbai Indians"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1216493",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Delhi Capitals"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1216512",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Kolkata Knight Riders"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1216517",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Kings XI Punjab"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1216547",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Royal Challengers Bangalore"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1254077",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Delhi Capitals"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1473469",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Delhi Capitals"
+        },
+        "rows": 20
+      },
+      {
+        "match_id": "1473481",
+        "outcome": {
+          "result": "no result"
+        },
+        "rows": 1
+      },
+      {
+        "match_id": "1529281",
+        "outcome": {
+          "result": "tie",
+          "eliminator": "Kolkata Knight Riders"
+        },
+        "rows": 20
+      }
+    ]
+  },
+  "contextual_example": {
+    "cutoff_exclusive": "2026-05-10",
+    "exclude_super_overs": true,
+    "player_id": "740742ef",
+    "bowler_id": "2e81a32d",
+    "rcb_aliases": [
+      "Royal Challengers Bangalore",
+      "Royal Challengers Bengaluru"
+    ],
+    "raw": {
+      "rohit_vs_rcb": {
+        "runs": 867,
+        "delivery_records": 654,
+        "balls_faced": 632,
+        "bowler_dismissals": 29,
+        "batter_dismissals": 30,
+        "fours": 80,
+        "sixes": 39,
+        "wides": 22,
+        "no_balls": 5,
+        "match_ids": [
+          "1082602",
+          "1082628",
+          "1136574",
+          "1136591",
+          "1175362",
+          "1178406",
+          "1216547",
+          "1254058",
+          "1254108",
+          "1304064",
+          "1359479",
+          "1359528",
+          "1426263",
+          "1473458",
+          "1527693",
+          "336002",
+          "336034",
+          "392188",
+          "392236",
+          "392239",
+          "419145",
+          "419151",
+          "419164",
+          "501270",
+          "548360",
+          "548367",
+          "597999",
+          "598033",
+          "729287",
+          "733983",
+          "829737",
+          "829795",
+          "980927",
+          "980981"
+        ],
+        "matches": 34,
+        "strike_rate": 137.18
+      },
+      "rohit_for_mi_vs_rcb": {
+        "runs": 648,
+        "delivery_records": 471,
+        "balls_faced": 454,
+        "bowler_dismissals": 21,
+        "batter_dismissals": 22,
+        "fours": 62,
+        "sixes": 30,
+        "wides": 17,
+        "no_balls": 3,
+        "match_ids": [
+          "1082602",
+          "1082628",
+          "1136574",
+          "1136591",
+          "1175362",
+          "1178406",
+          "1216547",
+          "1254058",
+          "1254108",
+          "1304064",
+          "1359479",
+          "1359528",
+          "1426263",
+          "1473458",
+          "1527693",
+          "501270",
+          "548360",
+          "548367",
+          "597999",
+          "598033",
+          "729287",
+          "733983",
+          "829737",
+          "829795",
+          "980927",
+          "980981"
+        ],
+        "matches": 26,
+        "strike_rate": 142.73
+      },
+      "rohit_vs_bhuvneshwar_all_ipl_teams": {
+        "runs": 96,
+        "delivery_records": 74,
+        "balls_faced": 72,
+        "bowler_dismissals": 1,
+        "batter_dismissals": 1,
+        "fours": 9,
+        "sixes": 5,
+        "wides": 2,
+        "no_balls": 0,
+        "match_ids": [
+          "1082638",
+          "1178394",
+          "1178426",
+          "1254066",
+          "1304111",
+          "1359499",
+          "1359543",
+          "1422126",
+          "1426293",
+          "1473458",
+          "1527693",
+          "548351",
+          "598011",
+          "598055",
+          "729317",
+          "734001",
+          "980973"
+        ],
+        "matches": 17,
+        "strike_rate": 133.33
+      },
+      "rohit_vs_bhuvneshwar_for_rcb": {
+        "runs": 11,
+        "delivery_records": 9,
+        "balls_faced": 8,
+        "bowler_dismissals": 0,
+        "batter_dismissals": 0,
+        "fours": 0,
+        "sixes": 1,
+        "wides": 1,
+        "no_balls": 0,
+        "match_ids": [
+          "1473458",
+          "1527693"
+        ],
+        "matches": 2,
+        "strike_rate": 137.5
+      }
+    },
+    "database": {
+      "rohit_vs_rcb": {
+        "matches": 15,
+        "delivery_records": 285,
+        "runs": 404,
+        "balls_faced": 274
+      },
+      "rohit_for_mi_vs_rcb": {
+        "matches": 15,
+        "delivery_records": 285,
+        "runs": 404,
+        "balls_faced": 274
+      },
+      "rohit_vs_bhuvneshwar_all_ipl_teams": {
+        "matches": 11,
+        "delivery_records": 62,
+        "runs": 82,
+        "balls_faced": 60
+      },
+      "rohit_vs_bhuvneshwar_for_rcb": {
+        "matches": 2,
+        "delivery_records": 9,
+        "runs": 11,
+        "balls_faced": 8
+      }
+    }
+  }
+}

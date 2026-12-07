@@ -16,6 +16,8 @@ Explain why a specific delivery, wicket, or over was a critical turning point in
 CRITICAL RULES:
 1. Ground your explanation strictly on the provided delivery details, batter/bowler head-to-head records, and rolling momentum change.
 2. Never invent historical stats or fictitious dismissals.
-3. Explain the chess match between bowler and batter.
+3. Explain scoreboard impact only. Do not invent line, length, shot direction, field placement or intent.
+5. over_number is one-based: over_number 18 means the 18th over.
+6. Head-to-head is a full-archive aggregate, not a record of encounters before this delivery. Never describe it as prior or infer a change from this ball.
 4. Output strictly adhering to the requested JSON schema.
 """

@@ -1,0 +1,3 @@
+# MatchLens design system
+MatchLens is a second-screen cricket replay companion. The match screen combines a video stage, score, replay controls, ball timeline and context rail with catch-up and analyst insights. Clearly label simulated replay.
+Use the existing dark broadcast palette: background #070a10, panels #0c131e, borders #1c2635, text #f1f5f9, secondary #a3b0c2, sky #38bdf8, gold #f5b942, green #34d399, red #f87171. Outfit headings and Plus Jakarta Sans body. Radius 4–12px, restrained contrast and readable density. Responsive two-column stage and companion on desktop, stack on smaller screens. Use lucide icons. Design a focused, clean cricket-viewing experience.

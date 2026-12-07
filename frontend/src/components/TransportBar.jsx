@@ -10,6 +10,7 @@ export default function TransportBar({
   onJump,
   onSpeedChange,
   onReset,
+  independentVideo = false,
 }) {
   return (
     <div className="transport">
@@ -53,7 +54,7 @@ export default function TransportBar({
 
       <div className="transport-meta">
         <span className={`sync-dot${speed > 2 ? ' offset' : ''}`} />
-        {speed > 2 ? 'Video 2x · replay 5x' : 'Synced to replay'}
+        {independentVideo ? 'Match tracker · video independent' : speed > 2 ? 'Video 2x · replay 5x' : 'Synced to replay'}
         <Gauge size={11} style={{ opacity: 0.5 }} />
       </div>
     </div>

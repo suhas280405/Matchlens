@@ -69,6 +69,20 @@ class ReplayMatchFeed:
 
         info = data.get("info", {})
         dates = info.get("dates", [])
+
+        # Per-innings metadata. Cricsheet records a `target` block on the
+        # chasing innings for limited-overs matches; when the innings was
+        # shortened (D/L) it holds the revised runs and overs limit, otherwise
+        # it is simply innings 1 + 1 over the full allotment.
+        innings_meta = []
+        for inn in data.get("innings", []):
+            target = inn.get("target") or {}
+            innings_meta.append({
+                "team": inn.get("team", ""),
+                "target_runs": target.get("runs"),
+                "overs": target.get("overs"),
+            })
+
         self.match_info = {
             "match_id": match_id,
             "season": str(info.get("season", dates[0][:4] if dates else "2024")),
@@ -79,6 +93,8 @@ class ReplayMatchFeed:
             "toss_winner": info.get("toss", {}).get("winner", ""),
             "toss_decision": info.get("toss", {}).get("decision", ""),
             "outcome": info.get("outcome", {}),
+            "overs_limit": info.get("overs", 20),
+            "innings_meta": innings_meta,
         }
 
         self.deliveries = []
@@ -150,6 +166,9 @@ class ReplayMatchFeed:
         delivery = self.deliveries[self.current_index]
         self.tracker.process_delivery(delivery)
         self.current_index += 1
+        if self.current_index >= len(self.deliveries):
+            self.is_playing = False
+            self.tracker.finalize(self.match_info.get("outcome") or {})
         return delivery
 
     def jump_to_over(self, target_over: int, target_innings: int = 2):
@@ -159,6 +178,22 @@ class ReplayMatchFeed:
                 break
             self.tracker.process_delivery(d)
             self.current_index += 1
+        if self.current_index >= len(self.deliveries):
+            self.tracker.finalize(self.match_info.get("outcome") or {})
+
+    def jump_to_delivery(self, delivery_index: int):
+        """Seek to an exact delivery position (delivery-level navigation).
+
+        Used by the catch-up Turning Point Explorer: the replay is rebuilt from
+        the start of the match so every statistic at the target is deterministic.
+        """
+        target = max(0, min(int(delivery_index), len(self.deliveries)))
+        self.reset()
+        for delivery in self.deliveries[:target]:
+            self.tracker.process_delivery(delivery)
+            self.current_index += 1
+        if self.current_index >= len(self.deliveries) and self.deliveries:
+            self.tracker.finalize(self.match_info.get("outcome") or {})
 
     def set_speed(self, multiplier: float):
         self.speed_multiplier = max(0.2, min(10.0, multiplier))

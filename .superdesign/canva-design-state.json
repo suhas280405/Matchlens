@@ -1,0 +1,19 @@
+{
+  "designId": "DAHc-kxXO3g",
+  "editUrl": "https://canva.link/aixa4ut4dvq6357",
+  "status": "saved; copy corrections committed",
+  "screens": [
+    "Pure watching",
+    "Timely invitation",
+    "Assistant on request",
+    "Catch up",
+    "Moment explorer",
+    "Mobile"
+  ],
+  "corrections": [
+    "Page 2: remove malformed label, use MatchLens identity and normalize playback time",
+    "Page 5: align moment explanation with boundary and chase context",
+    "Page 6: replace invented player statistics with contextual catch-up copy"
+  ],
+  "workflow": "create-design; poll job; read all six pages; open transaction; stage corrections; inspect invitation, moment and mobile previews"
+}

@@ -17,6 +17,7 @@
 A collapsible panel beside the video. It never takes over the screen and can be reduced to a 44 px edge tab with `C` or the collapse control.
 
 **⚡ Normal Mode**
+- Adaptive AI catch-up: "Up to speed" for late joiners and "Since checked" from a saved viewing checkpoint, each with an AI story, progression bullets and a turning point explorer that jumps the replay to the exact delivery.
 - 30-second catch-up: AI headline, a two-line story with an optional "More", the live equation and the turning point.
 - At most one live insight, shown only when the last three balls contain a wicket or boundary (or a very recent pressure swing). It disappears rather than repeating the catch-up.
 - Scoring pulse: last five overs plus powerplay / middle / death totals.
@@ -104,3 +105,5 @@ npx oxlint src
 ## 📂 Documentation
 
 Full architectural specifications, data schemas, and the implementation roadmap are in [docs/architecture_and_plan.md](docs/architecture_and_plan.md).
+
+The Adaptive AI Match Catch-Up foundation (pipeline, data model, API, guardrails and validation on the 2023 final) is documented in [docs/adaptive_catch_up_phase0.md](docs/adaptive_catch_up_phase0.md).

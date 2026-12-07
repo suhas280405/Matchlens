@@ -1,0 +1,730 @@
+[
+  {
+    "scenario": "first_innings_7_to_12",
+    "card": {
+      "match_id": "1529297",
+      "mode": "since_last_checked",
+      "generated_at": "2026-12-06T13:07:14+00:00",
+      "window": {
+        "mode": "since_last_checked",
+        "from_index": 43,
+        "to_index": 74,
+        "from_label": "Mumbai Indians 57/3 (7.0 ov)",
+        "to_label": "Mumbai Indians 102/3 (12.0 ov)",
+        "deliveries_covered": 31,
+        "overs_covered": 5.0,
+        "is_empty": false
+      },
+      "state_before": {
+        "innings": 1,
+        "batting_team": "Mumbai Indians",
+        "bowling_team": "Royal Challengers Bengaluru",
+        "runs": 57,
+        "wickets": 3,
+        "overs": 7.0,
+        "legal_balls": 42,
+        "balls_remaining": 78,
+        "crr": 8.14,
+        "target": null,
+        "runs_needed": null,
+        "rrr": null,
+        "pressure_index": 53,
+        "label": "Mumbai Indians 57/3 (7.0 ov)"
+      },
+      "state_now": {
+        "innings": 1,
+        "batting_team": "Mumbai Indians",
+        "bowling_team": "Royal Challengers Bengaluru",
+        "runs": 102,
+        "wickets": 3,
+        "overs": 12.0,
+        "legal_balls": 72,
+        "balls_remaining": 48,
+        "crr": 8.5,
+        "target": null,
+        "runs_needed": null,
+        "rrr": null,
+        "pressure_index": 59,
+        "label": "Mumbai Indians 102/3 (12.0 ov)"
+      },
+      "narrative": {
+        "headline": "Mumbai Indians progress to 102/3 after 12.0 overs",
+        "summary": "Resuming from the saved position of Mumbai Indians 57/3 after 7.0 overs, the batting side added 45 runs without losing any wickets across the next 5.0 overs. The run rate in this interval reached 9.0 runs per over. The innings advanced to 102/3 by the end of the twelfth over.",
+        "progression": [
+          "Over 8 contributed 8 runs across 7 delivery records without any wickets falling.",
+          "Over 9 added 10 runs across 6 delivery records, featuring a six from Naman Dhir off Suyash Sharma.",
+          "Over 10 yielded 7 runs across 6 delivery records.",
+          "Over 11 brought 9 runs across 6 delivery records, including a six by Naman Dhir off R Shepherd.",
+          "Over 12 produced 11 runs across delivery records, highlighted by a six from Tilak Varma off KH Pandya."
+        ],
+        "key_moments": [
+          {
+            "event_id": "six-53",
+            "why_it_mattered": "Transitioning from Mumbai Indians 68/3 after 8.3 overs, Naman Dhir hit a six off Suyash Sharma to move the total to 74/3 after 8.4 overs."
+          },
+          {
+            "event_id": "six-62",
+            "why_it_mattered": "Moving up from Mumbai Indians 82/3 after 10.0 overs, Naman Dhir struck a six off R Shepherd to advance the score to 88/3 after 10.1 overs."
+          },
+          {
+            "event_id": "six-69",
+            "why_it_mattered": "Advancing from Mumbai Indians 92/3 after 11.1 overs, Tilak Varma hit a six off KH Pandya to take the total to 98/3 after 11.2 overs."
+          }
+        ],
+        "tactical_note": "Mumbai Indians are currently 102/3 after 12.0 overs with a run rate of 8.5."
+      },
+      "validation": {
+        "passed": true,
+        "source": "gemini",
+        "issues": []
+      },
+      "turning_points": [
+        {
+          "event": {
+            "event_id": "six-53",
+            "kind": "six",
+            "label": "Six: Naman Dhir off Suyash Sharma",
+            "innings": 1,
+            "over": 8,
+            "ball": 4,
+            "delivery_index": 53,
+            "score_before": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 68,
+              "wickets": 3,
+              "overs": 8.3,
+              "legal_balls": 51,
+              "balls_remaining": 69,
+              "crr": 8.0,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 54,
+              "label": "Mumbai Indians 68/3 (8.3 ov)"
+            },
+            "score_after": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 74,
+              "wickets": 3,
+              "overs": 8.4,
+              "legal_balls": 52,
+              "balls_remaining": 68,
+              "crr": 8.54,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 57,
+              "label": "Mumbai Indians 74/3 (8.4 ov)"
+            },
+            "batter": "Naman Dhir",
+            "bowler": "Suyash Sharma",
+            "runs": 6,
+            "is_wicket": false,
+            "players": [
+              "Naman Dhir",
+              "Suyash Sharma"
+            ],
+            "impact": 32.7,
+            "impact_label": "Low",
+            "narrative_hint": "Over 9.4: Naman Dhir hit Suyash Sharma for six. Mumbai Indians moved to 74/3."
+          },
+          "why_it_mattered": "Transitioning from Mumbai Indians 68/3 after 8.3 overs, Naman Dhir hit a six off Suyash Sharma to move the total to 74/3 after 8.4 overs.",
+          "pressure_delta": 3,
+          "navigation": {
+            "delivery_index": 53,
+            "innings": 1,
+            "over": 8,
+            "ball": 4
+          }
+        },
+        {
+          "event": {
+            "event_id": "six-62",
+            "kind": "six",
+            "label": "Six: Naman Dhir off R Shepherd",
+            "innings": 1,
+            "over": 10,
+            "ball": 1,
+            "delivery_index": 62,
+            "score_before": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 82,
+              "wickets": 3,
+              "overs": 10.0,
+              "legal_balls": 60,
+              "balls_remaining": 60,
+              "crr": 8.2,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 56,
+              "label": "Mumbai Indians 82/3 (10.0 ov)"
+            },
+            "score_after": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 88,
+              "wickets": 3,
+              "overs": 10.1,
+              "legal_balls": 61,
+              "balls_remaining": 59,
+              "crr": 8.66,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 58,
+              "label": "Mumbai Indians 88/3 (10.1 ov)"
+            },
+            "batter": "Naman Dhir",
+            "bowler": "R Shepherd",
+            "runs": 6,
+            "is_wicket": false,
+            "players": [
+              "Naman Dhir",
+              "R Shepherd"
+            ],
+            "impact": 31.8,
+            "impact_label": "Low",
+            "narrative_hint": "Over 11.1: Naman Dhir hit R Shepherd for six. Mumbai Indians moved to 88/3."
+          },
+          "why_it_mattered": "Moving up from Mumbai Indians 82/3 after 10.0 overs, Naman Dhir struck a six off R Shepherd to advance the score to 88/3 after 10.1 overs.",
+          "pressure_delta": 2,
+          "navigation": {
+            "delivery_index": 62,
+            "innings": 1,
+            "over": 10,
+            "ball": 1
+          }
+        },
+        {
+          "event": {
+            "event_id": "six-69",
+            "kind": "six",
+            "label": "Six: Tilak Varma off KH Pandya",
+            "innings": 1,
+            "over": 11,
+            "ball": 2,
+            "delivery_index": 69,
+            "score_before": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 92,
+              "wickets": 3,
+              "overs": 11.1,
+              "legal_balls": 67,
+              "balls_remaining": 53,
+              "crr": 8.24,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 57,
+              "label": "Mumbai Indians 92/3 (11.1 ov)"
+            },
+            "score_after": {
+              "innings": 1,
+              "batting_team": "Mumbai Indians",
+              "bowling_team": "Royal Challengers Bengaluru",
+              "runs": 98,
+              "wickets": 3,
+              "overs": 11.2,
+              "legal_balls": 68,
+              "balls_remaining": 52,
+              "crr": 8.65,
+              "target": null,
+              "runs_needed": null,
+              "rrr": null,
+              "pressure_index": 59,
+              "label": "Mumbai Indians 98/3 (11.2 ov)"
+            },
+            "batter": "Tilak Varma",
+            "bowler": "KH Pandya",
+            "runs": 6,
+            "is_wicket": false,
+            "players": [
+              "Tilak Varma",
+              "KH Pandya"
+            ],
+            "impact": 31.8,
+            "impact_label": "Low",
+            "narrative_hint": "Over 12.2: Tilak Varma hit KH Pandya for six. Mumbai Indians moved to 98/3."
+          },
+          "why_it_mattered": "Advancing from Mumbai Indians 92/3 after 11.1 overs, Tilak Varma hit a six off KH Pandya to take the total to 98/3 after 11.2 overs.",
+          "pressure_delta": 2,
+          "navigation": {
+            "delivery_index": 69,
+            "innings": 1,
+            "over": 11,
+            "ball": 2
+          }
+        }
+      ],
+      "checkpoint": {
+        "checkpoint_id": "41e194e2-ac18-4c5c-9812-60faeae472d0",
+        "viewer_key": "demo",
+        "match_id": "1529297",
+        "label": "",
+        "delivery_index": 43,
+        "innings": 1,
+        "over_num": 6,
+        "ball_num": 6,
+        "runs": 57,
+        "wickets": 3,
+        "overs_completed": 7.0,
+        "created_at": "2026-12-06T13:07:08+00:00",
+        "position": "57/3 (7.0 ov)"
+      },
+      "note": "",
+      "latency_ms": 5930
+    }
+  },
+  {
+    "scenario": "across_innings_break",
+    "card": {
+      "match_id": "1529297",
+      "mode": "since_last_checked",
+      "generated_at": "2026-12-06T13:07:15+00:00",
+      "window": {
+        "mode": "since_last_checked",
+        "from_index": 117,
+        "to_index": 136,
+        "from_label": "Mumbai Indians 161/7 (19.0 ov)",
+        "to_label": "Royal Challengers Bengaluru 18/1 (2.0 ov)",
+        "deliveries_covered": 19,
+        "overs_covered": 3.0,
+        "is_empty": false
+      },
+      "state_before": {
+        "innings": 1,
+        "batting_team": "Mumbai Indians",
+        "bowling_team": "Royal Challengers Bengaluru",
+        "runs": 161,
+        "wickets": 7,
+        "overs": 19.0,
+        "legal_balls": 114,
+        "balls_remaining": 6,
+        "crr": 8.47,
+        "target": null,
+        "runs_needed": null,
+        "rrr": null,
+        "pressure_index": 74,
+        "label": "Mumbai Indians 161/7 (19.0 ov)"
+      },
+      "state_now": {
+        "innings": 2,
+        "batting_team": "Royal Challengers Bengaluru",
+        "bowling_team": "Mumbai Indians",
+        "runs": 18,
+        "wickets": 1,
+        "overs": 2.0,
+        "legal_balls": 12,
+        "balls_remaining": 108,
+        "crr": 9.0,
+        "target": 167,
+        "runs_needed": 149,
+        "rrr": 8.28,
+        "pressure_index": 37,
+        "label": "Royal Challengers Bengaluru 18/1 (2.0 ov)"
+      },
+      "narrative": {
+        "headline": "RCB reach 18/1 in chase of 167",
+        "summary": "Mumbai Indians finished their innings on 166/7 in 20.0 overs. Royal Challengers Bengaluru began their chase with JG Bethell and D Padikkal hitting boundaries off DL Chahar, though DL Chahar also dismissed V Kohli caught.",
+        "progression": [
+          "Mumbai Indians concluded their innings at 166/7 in 20.0 overs.",
+          "Royal Challengers Bengaluru began the second innings facing a target of 167.",
+          "JG Bethell hit multiple boundaries early in the chase.",
+          "DL Chahar claimed the wicket of V Kohli caught during the first over.",
+          "Royal Challengers Bengaluru advanced to 18/1 after 2.0 overs."
+        ],
+        "key_moments": [
+          {
+            "event_id": "innings_break-123",
+            "why_it_mattered": "Mumbai Indians finished their innings on 166/7 in 20.0 overs, setting Royal Challengers Bengaluru a target of 167."
+          },
+          {
+            "event_id": "wicket-127",
+            "why_it_mattered": "DL Chahar dismissed V Kohli caught, changing the score from 10/0 to 10/1."
+          }
+        ],
+        "tactical_note": "Royal Challengers Bengaluru need 149 from 108 balls at a required rate of 8.28."
+      },
+      "validation": {
+        "passed": true,
+        "source": "gemini",
+        "issues": []
+      },
+      "turning_points": [
+        {
+          "event": {
+            "event_id": "wicket-127",
+            "kind": "wicket",
+            "label": "Wicket: V Kohli (caught)",
+            "innings": 2,
+            "over": 0,
+            "ball": 5,
+            "delivery_index": 127,
+            "score_before": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 10,
+              "wickets": 0,
+              "overs": 0.3,
+              "legal_balls": 3,
+              "balls_remaining": 117,
+              "crr": 20.0,
+              "target": 167,
+              "runs_needed": 157,
+              "rrr": 8.05,
+              "pressure_index": 33,
+              "label": "Royal Challengers Bengaluru 10/0 (0.3 ov)"
+            },
+            "score_after": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 10,
+              "wickets": 1,
+              "overs": 0.4,
+              "legal_balls": 4,
+              "balls_remaining": 116,
+              "crr": 15.0,
+              "target": 167,
+              "runs_needed": 157,
+              "rrr": 8.12,
+              "pressure_index": 35,
+              "label": "Royal Challengers Bengaluru 10/1 (0.4 ov)"
+            },
+            "batter": "V Kohli",
+            "bowler": "DL Chahar",
+            "runs": 0,
+            "is_wicket": true,
+            "players": [
+              "V Kohli",
+              "DL Chahar"
+            ],
+            "impact": 53.8,
+            "impact_label": "Medium",
+            "narrative_hint": "Over 1.5: DL Chahar dismissed V Kohli (caught). Royal Challengers Bengaluru went from 10/0 to 10/1."
+          },
+          "why_it_mattered": "DL Chahar dismissed V Kohli caught, changing the score from 10/0 to 10/1.",
+          "pressure_delta": 2,
+          "navigation": {
+            "delivery_index": 127,
+            "innings": 2,
+            "over": 0,
+            "ball": 5
+          }
+        }
+      ],
+      "checkpoint": {
+        "checkpoint_id": "2cb371ae-9a02-4efe-b59a-a32104505bf0",
+        "viewer_key": "demo",
+        "match_id": "1529297",
+        "label": "",
+        "delivery_index": 117,
+        "innings": 1,
+        "over_num": 18,
+        "ball_num": 6,
+        "runs": 161,
+        "wickets": 7,
+        "overs_completed": 19.0,
+        "created_at": "2026-12-06T13:07:14+00:00",
+        "position": "161/7 (19.0 ov)"
+      },
+      "note": "",
+      "latency_ms": 1597
+    }
+  },
+  {
+    "scenario": "closing_two_overs",
+    "card": {
+      "match_id": "1529297",
+      "mode": "since_last_checked",
+      "generated_at": "2026-12-06T13:07:17+00:00",
+      "window": {
+        "mode": "since_last_checked",
+        "from_index": 238,
+        "to_index": 254,
+        "from_label": "Royal Challengers Bengaluru 149/7 (18.0 ov)",
+        "to_label": "Royal Challengers Bengaluru 167/8 (20.0 ov)",
+        "deliveries_covered": 16,
+        "overs_covered": 2.0,
+        "is_empty": false
+      },
+      "state_before": {
+        "innings": 2,
+        "batting_team": "Royal Challengers Bengaluru",
+        "bowling_team": "Mumbai Indians",
+        "runs": 149,
+        "wickets": 7,
+        "overs": 18.0,
+        "legal_balls": 108,
+        "balls_remaining": 12,
+        "crr": 8.28,
+        "target": 167,
+        "runs_needed": 18,
+        "rrr": 9.0,
+        "pressure_index": 67,
+        "label": "Royal Challengers Bengaluru 149/7 (18.0 ov)"
+      },
+      "state_now": {
+        "innings": 2,
+        "batting_team": "Royal Challengers Bengaluru",
+        "bowling_team": "Mumbai Indians",
+        "runs": 167,
+        "wickets": 8,
+        "overs": 20.0,
+        "legal_balls": 120,
+        "balls_remaining": 0,
+        "crr": 8.35,
+        "target": 167,
+        "runs_needed": 0,
+        "rrr": 0.0,
+        "pressure_index": 0,
+        "label": "Royal Challengers Bengaluru 167/8 (20.0 ov)"
+      },
+      "narrative": {
+        "headline": "Royal Challengers Bengaluru secure victory in final overs",
+        "summary": "When you last checked at Royal Challengers Bengaluru 149/7 after 18.0 overs, the team needed 18 runs from 12 balls. Over the final 2.0 overs, Royal Challengers Bengaluru added 18 runs and lost 1 wicket to reach 167/8, sealing the win.",
+        "progression": [
+          "Innings 2 progressed through the death overs adding 18 runs in 2.0 overs.",
+          "Over 19 contributed 3 runs across 6 delivery records.",
+          "Over 20 added 15 runs and 1 wicket across 10 delivery records.",
+          "Royal Challengers Bengaluru reached a total of 167/8 to complete the win."
+        ],
+        "key_moments": [
+          {
+            "event_id": "wicket-249",
+            "why_it_mattered": "RA Bawa dismissed R Shepherd caught, moving Royal Challengers Bengaluru from 157/7 to 157/8."
+          },
+          {
+            "event_id": "six-251",
+            "why_it_mattered": "B Kumar hit RA Bawa for six, advancing the score from 158/8 to 164/8 during a crucial phase."
+          },
+          {
+            "event_id": "over_surge-253",
+            "why_it_mattered": "Over 20 yielded 15 runs off RA Bawa, lifting the team from 165/8 to the final score of 167/8."
+          }
+        ],
+        "tactical_note": "Royal Challengers Bengaluru finished their innings at 167/8, successfully reaching the target with 0 runs needed from 0 balls."
+      },
+      "validation": {
+        "passed": true,
+        "source": "gemini",
+        "issues": []
+      },
+      "turning_points": [
+        {
+          "event": {
+            "event_id": "wicket-249",
+            "kind": "wicket",
+            "label": "Wicket: R Shepherd (caught)",
+            "innings": 2,
+            "over": 19,
+            "ball": 6,
+            "delivery_index": 249,
+            "score_before": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 157,
+              "wickets": 7,
+              "overs": 19.2,
+              "legal_balls": 116,
+              "balls_remaining": 4,
+              "crr": 8.12,
+              "target": 167,
+              "runs_needed": 10,
+              "rrr": 15.0,
+              "pressure_index": 92,
+              "label": "Royal Challengers Bengaluru 157/7 (19.2 ov)"
+            },
+            "score_after": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 157,
+              "wickets": 8,
+              "overs": 19.3,
+              "legal_balls": 117,
+              "balls_remaining": 3,
+              "crr": 8.05,
+              "target": 167,
+              "runs_needed": 10,
+              "rrr": 20.0,
+              "pressure_index": 95,
+              "label": "Royal Challengers Bengaluru 157/8 (19.3 ov)"
+            },
+            "batter": "R Shepherd",
+            "bowler": "RA Bawa",
+            "runs": 0,
+            "is_wicket": true,
+            "players": [
+              "R Shepherd",
+              "RA Bawa"
+            ],
+            "impact": 54.7,
+            "impact_label": "Medium",
+            "narrative_hint": "Over 20.6: RA Bawa dismissed R Shepherd (caught). Royal Challengers Bengaluru went from 157/7 to 157/8."
+          },
+          "why_it_mattered": "RA Bawa dismissed R Shepherd caught, moving Royal Challengers Bengaluru from 157/7 to 157/8.",
+          "pressure_delta": 3,
+          "navigation": {
+            "delivery_index": 249,
+            "innings": 2,
+            "over": 19,
+            "ball": 6
+          }
+        },
+        {
+          "event": {
+            "event_id": "six-251",
+            "kind": "six",
+            "label": "Six: B Kumar off RA Bawa",
+            "innings": 2,
+            "over": 19,
+            "ball": 8,
+            "delivery_index": 251,
+            "score_before": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 158,
+              "wickets": 8,
+              "overs": 19.3,
+              "legal_balls": 117,
+              "balls_remaining": 3,
+              "crr": 8.1,
+              "target": 167,
+              "runs_needed": 9,
+              "rrr": 18.0,
+              "pressure_index": 95,
+              "label": "Royal Challengers Bengaluru 158/8 (19.3 ov)"
+            },
+            "score_after": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 164,
+              "wickets": 8,
+              "overs": 19.4,
+              "legal_balls": 118,
+              "balls_remaining": 2,
+              "crr": 8.34,
+              "target": 167,
+              "runs_needed": 3,
+              "rrr": 9.0,
+              "pressure_index": 71,
+              "label": "Royal Challengers Bengaluru 164/8 (19.4 ov)"
+            },
+            "batter": "B Kumar",
+            "bowler": "RA Bawa",
+            "runs": 6,
+            "is_wicket": false,
+            "players": [
+              "B Kumar",
+              "RA Bawa"
+            ],
+            "impact": 51.6,
+            "impact_label": "Medium",
+            "narrative_hint": "Over 20.8: B Kumar hit RA Bawa for six. Royal Challengers Bengaluru moved to 164/8."
+          },
+          "why_it_mattered": "B Kumar hit RA Bawa for six, advancing the score from 158/8 to 164/8 during a crucial phase.",
+          "pressure_delta": -24,
+          "navigation": {
+            "delivery_index": 251,
+            "innings": 2,
+            "over": 19,
+            "ball": 8
+          }
+        },
+        {
+          "event": {
+            "event_id": "over_surge-253",
+            "kind": "over_surge",
+            "label": "Over 20: 15 runs off RA Bawa",
+            "innings": 2,
+            "over": 19,
+            "ball": 10,
+            "delivery_index": 253,
+            "score_before": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 165,
+              "wickets": 8,
+              "overs": 19.5,
+              "legal_balls": 119,
+              "balls_remaining": 1,
+              "crr": 8.32,
+              "target": 167,
+              "runs_needed": 2,
+              "rrr": 12.0,
+              "pressure_index": 83,
+              "label": "Royal Challengers Bengaluru 165/8 (19.5 ov)"
+            },
+            "score_after": {
+              "innings": 2,
+              "batting_team": "Royal Challengers Bengaluru",
+              "bowling_team": "Mumbai Indians",
+              "runs": 167,
+              "wickets": 8,
+              "overs": 20.0,
+              "legal_balls": 120,
+              "balls_remaining": 0,
+              "crr": 8.35,
+              "target": 167,
+              "runs_needed": 0,
+              "rrr": 0.0,
+              "pressure_index": 0,
+              "label": "Royal Challengers Bengaluru 167/8 (20.0 ov)"
+            },
+            "batter": "Rasikh Salam",
+            "bowler": "RA Bawa",
+            "runs": 2,
+            "is_wicket": false,
+            "players": [
+              "RA Bawa"
+            ],
+            "impact": 68.0,
+            "impact_label": "High",
+            "narrative_hint": "Over 20 cost RA Bawa 15 runs. Royal Challengers Bengaluru moved from 165/8 to 167/8."
+          },
+          "why_it_mattered": "Over 20 yielded 15 runs off RA Bawa, lifting the team from 165/8 to the final score of 167/8.",
+          "pressure_delta": -83,
+          "navigation": {
+            "delivery_index": 253,
+            "innings": 2,
+            "over": 19,
+            "ball": 10
+          }
+        }
+      ],
+      "checkpoint": {
+        "checkpoint_id": "fbbdf630-cc1f-4514-902d-0385ab507bb0",
+        "viewer_key": "demo",
+        "match_id": "1529297",
+        "label": "",
+        "delivery_index": 238,
+        "innings": 2,
+        "over_num": 17,
+        "ball_num": 6,
+        "runs": 149,
+        "wickets": 7,
+        "overs_completed": 18.0,
+        "created_at": "2026-12-06T13:07:15+00:00",
+        "position": "149/7 (18.0 ov)"
+      },
+      "note": "",
+      "latency_ms": 1465
+    }
+  }
+]

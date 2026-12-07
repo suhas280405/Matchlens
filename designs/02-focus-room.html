@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MatchLens — Concept 02 · The Focus Room</title>
+<link rel="stylesheet" href="02-focus-room.css" />
+</head>
+<body data-room="closed" data-story="insight">
+<div class="app" id="app">
+
+  <!-- reading canvas, behind the player -->
+  <main class="room" id="room" aria-hidden="true">
+    <div class="room-inner">
+      <div class="room-eyebrow"><span class="flare"></span>THE MATCH, EXPLAINED <span class="re-time">LIVE · 15.2</span></div>
+      <h1 id="room-title">Fifty off twenty-eight, and the best bowler still has four balls.</h1>
+      <p class="lede" id="room-lede">CSK are ahead of the rate and behind the game. Rashid Khan has four balls left in this over, and the last twelve he bowled to Dube cost nine runs and took a wicket.</p>
+
+      <div class="story-switch" role="tablist" aria-label="Companion view">
+        <button data-story="insight" class="on" role="tab" aria-selected="true">Right now</button>
+        <button data-story="catchup" role="tab" aria-selected="false">What did I miss?</button>
+      </div>
+
+      <section class="story-pane" data-story-pane="insight">
+        <div class="keyline">
+          <p><b>Why it matters.</b> Rashid is the only GT bowler with a wicket and under seven an over in this phase. He has four balls now, and two more after the 17th.</p>
+        </div>
+
+        <div class="figures">
+          <div><b>10.71</b><span>required rate</span></div>
+          <div><b>4</b><span>balls left for Rashid</span></div>
+          <div><b>9</b><span>runs off his last 12 to Dube</span></div>
+        </div>
+
+        <div class="moment-row">
+          <div class="mr-time">13.4</div>
+          <div class="mr-body">
+            <b>The wicket that made this a chase again</b>
+            <span>Gaikwad stumped for 71. CSK 145/4, needing 68 off 38.</span>
+          </div>
+          <button class="mr-action" data-moment="13.4">Inspect</button>
+        </div>
+
+        <p class="aside"><span>What changes it</span> A boundary in Rashid's last two balls drops the ask under ten an over.</p>
+      </section>
+
+      <section class="story-pane" data-story-pane="catchup" hidden>
+        <div class="cu-summary">
+          <div class="cu-big"><b>24</b><span>balls since you last checked</span></div>
+          <div class="cu-stats"><span>27 runs</span><span>1 wicket</span><span>18 since the fall</span></div>
+          <div class="cu-checkpoint">Checkpoint <b>12.0</b></div>
+        </div>
+
+        <ol class="beats">
+          <li>
+            <time>12.1&ndash;13.3</time>
+            <div>
+              <h3>Gaikwad took it away</h3>
+              <p>CSK 118/3 to 145/3. Seventeen off the 13th, and Gaikwad to 71 off 43. The chase had a driver.</p>
+            </div>
+          </li>
+          <li class="turn">
+            <time>13.4</time>
+            <div>
+              <h3>Rashid took the anchor</h3>
+              <p>Slower through the air, past the outside edge, Jurel completes the stumping. 145/4, 68 needed off 38.</p>
+              <div class="beat-actions">
+                <button data-moment="13.4">Inspect the wicket</button>
+                <button data-replay="13.4">Replay</button>
+              </div>
+            </div>
+          </li>
+          <li>
+            <time>13.5&ndash;15.2</time>
+            <div>
+              <h3>Dube answered, but the over isn't done</h3>
+              <p>18 off 10 balls, and the ask is back under 11. Rashid still has four balls in this over.</p>
+            </div>
+          </li>
+        </ol>
+        <p class="cu-now">You&rsquo;re here: <b>50 off 28.</b> <span>And the bowler who started the turn is still on.</span></p>
+      </section>
+
+      <button class="deeper-toggle" id="deeper-toggle" aria-expanded="false" aria-controls="deeper">
+        <span class="dt-plus" aria-hidden="true">+</span>
+        <span class="dt-copy"><b>Go deeper</b><em>Head-to-head, form, similar finishes, momentum</em></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <section class="deeper" id="deeper" hidden>
+        <div class="deeper-tabs" role="tablist" aria-label="Analyst detail">
+          <button data-dtab="h2h" class="on" role="tab" aria-selected="true">Head to head</button>
+          <button data-dtab="form" role="tab" aria-selected="false">Form</button>
+          <button data-dtab="history" role="tab" aria-selected="false">Similar finishes</button>
+          <button data-dtab="momentum" role="tab" aria-selected="false">Momentum</button>
+        </div>
+
+        <div class="deeper-pane" data-dpane="h2h">
+          <div class="dh-head">
+            <div><b>Dube</b><span>26* (16) today</span></div>
+            <span class="dh-v">v</span>
+            <div class="right"><b>Rashid</b><span>3.2&ndash;0&ndash;27&ndash;2 today</span></div>
+          </div>
+          <div class="dh-nums">
+            <div><b>34</b><span>balls</span></div>
+            <div><b>41</b><span>runs</span></div>
+            <div><b>2</b><span>dismissals</span></div>
+            <div><b>120.6</b><span>strike rate</span></div>
+          </div>
+          <div class="ballstrip" aria-label="Last twelve balls in the matchup">
+            <span class="r1">1</span><span class="r0">0</span><span class="r4">4</span><span class="rw">W</span><span class="r0">0</span><span class="r1">1</span><span class="r6">6</span><span class="r0">0</span><span class="r0">0</span><span class="r4">4</span><span class="r0">0</span><span class="r1">1</span>
+          </div>
+          <p class="note">Eight of Rashid&rsquo;s last twelve balls to Dube have landed outside off. Dube has nine from them, and one edge that went down.</p>
+        </div>
+
+        <div class="deeper-pane" data-dpane="form" hidden>
+          <div class="form-grid">
+            <div class="form-block">
+              <div class="form-head"><span>Dube</span><em>last five innings &middot; SR 158</em></div>
+              <div class="bars">
+                <div><i style="height:42%"></i><span>31</span></div>
+                <div><i style="height:26%"></i><span>18</span></div>
+                <div><i style="height:62%"></i><span>45*</span></div>
+                <div><i style="height:18%"></i><span>12</span></div>
+                <div><i style="height:92%"></i><span>66</span></div>
+              </div>
+            </div>
+            <div class="form-block">
+              <div class="form-head"><span>Rashid</span><em>this season</em></div>
+              <dl class="form-list">
+                <div><dt>Wickets</dt><dd>19</dd></div>
+                <div><dt>Economy</dt><dd>7.20</dd></div>
+                <div><dt>Death overs</dt><dd>6.10</dd></div>
+                <div><dt>vs left hand</dt><dd>4.8 RPO</dd></div>
+              </dl>
+            </div>
+          </div>
+          <p class="note">Rashid has bowled 14 balls in the 16th over or later this season. He has conceded 11 runs and taken three wickets.</p>
+        </div>
+
+        <div class="deeper-pane" data-dpane="history" hidden>
+          <div class="hist-row"><div><b>46 off 26, four down</b><span>2023 &middot; GT v MI</span></div><strong>58%</strong></div>
+          <div class="hist-row"><div><b>51 off 27, five down</b><span>2019 &middot; MI v CSK</span></div><strong>44%</strong></div>
+          <div class="hist-row"><div><b>48 off 24, four down</b><span>2016 &middot; RCB v GL</span></div><strong>61%</strong></div>
+          <p class="note">Closest over-end finishes in the dataset. 47% of 38 similar states were won by the chasing side. Not conditioned on runs needed, and not a forecast.</p>
+        </div>
+
+        <div class="deeper-pane" data-dpane="momentum" hidden>
+          <svg class="momentum-chart" viewBox="0 0 620 150" role="img" aria-label="CSK win probability fell from 62 percent at over 12 to 38 percent at 15.2">
+            <defs>
+              <linearGradient id="mfill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#FF6A3D" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#FF6A3D" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 52 L110 44 L210 50 L320 76 L430 112 L530 118 L620 122 L620 150 L0 150 Z" fill="url(#mfill)"/>
+            <path d="M0 52 L110 44 L210 50 L320 76 L430 112 L530 118 L620 122" fill="none" stroke="#FF6A3D" stroke-width="2"/>
+            <circle cx="620" cy="122" r="4" fill="#FF6A3D"/>
+            <text x="314" y="18" fill="#8E887D" font-size="9" font-family="Inter, sans-serif">GAIKWAD OUT &middot; 13.4</text>
+            <line x1="320" y1="24" x2="320" y2="150" stroke="#3A3732" stroke-dasharray="3 4"/>
+          </svg>
+          <div class="chart-axis"><span>10 ov</span><span>13.4</span><span>15.2</span></div>
+          <p class="note">The wicket at 13.4 moved the number 18 points; two dots after it moved it six more. No single boundary this innings has moved it as far.</p>
+        </div>
+      </section>
+
+      <footer class="room-foot"><span>Simulated feed &amp; demo data</span><span>Grounded in ball-by-ball, not prediction</span></footer>
+    </div>
+    <div class="room-num" aria-hidden="true">15.2</div>
+  </main>
+
+  <!-- the player: full bleed while watching, a monitor while reading -->
+  <div class="player" id="player">
+    <div class="film">
+      <video id="video" src="../frontend/public/broadcast/cricket-action.webm" muted loop playsinline autoplay preload="metadata"></video>
+      <div class="film-fallback" aria-hidden="true"></div>
+      <div class="film-grade" aria-hidden="true"></div>
+      <div class="film-grain" aria-hidden="true"></div>
+    </div>
+
+    <header class="watchbar">
+      <a class="brand" href="index.html" aria-label="MatchLens concepts">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none"><circle cx="10.5" cy="10.5" r="7" stroke="currentColor" stroke-width="1.5"/><circle cx="10.5" cy="10.5" r="2.5" fill="currentColor"/><path d="M15.8 15.8 21 21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-name">matchlens</span>
+      </a>
+      <span class="watch-match">Qualifier 1 <span>&middot;</span> CSK v GT</span>
+      <div class="watch-actions">
+        <span class="watch-live"><i></i>LIVE</span>
+        <button class="wbtn">Browse</button>
+        <button class="iconbtn" aria-label="Search"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="11" cy="11" r="6.4" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <button class="avatar" aria-label="Profile">R</button>
+      </div>
+    </header>
+
+    <div class="score">
+      <div class="score-eyebrow"><span class="dot"></span>IPL 2026 &middot; QUALIFIER 1 &middot; CHENNAI</div>
+      <div class="score-main"><span class="badge">CSK</span><b>163/4</b><span class="ov">15.2 ov</span></div>
+      <div class="score-eq">Need <b>50</b> off <b>28</b><span class="sep"></span>RRR <b>10.71</b></div>
+      <div class="score-prob"><span>CSK win</span><div class="pbar"><i style="width:38%"></i></div><b>38%</b></div>
+      <div class="score-foot">Dube 26* (16) &middot; Curran 4* (2) &middot; Rashid 3.2&ndash;0&ndash;27&ndash;2</div>
+    </div>
+
+    <div class="wc">
+      <div class="wc-track"><i></i></div>
+      <div class="wc-row">
+        <button class="wplay" id="play" aria-label="Pause">
+          <svg class="i-pause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="7" y="5" width="3.4" height="14" rx="1"/><rect x="13.6" y="5" width="3.4" height="14" rx="1"/></svg>
+          <svg class="i-play" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" hidden><path d="M8 5.2v13.6L19 12z"/></svg>
+        </button>
+        <button class="wbtn-icon" id="mute" aria-label="Mute"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m16 9 4 6m0-6-4 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <span class="wc-live"><i></i>LIVE</span>
+        <span class="wc-time">15.2 / 20.0</span>
+        <div class="wc-spacer"></div>
+        <button class="wbtn-icon cc" aria-label="Captions">CC</button>
+        <button class="wbtn-icon" aria-label="Settings"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.7"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+        <button class="wbtn-icon" id="fs" aria-label="Fullscreen"><svg viewBox="0 0 24 24" width="17" height="17" fill="none"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+
+    <!-- PiP-only chrome -->
+    <div class="pip-ui">
+      <div class="pip-top">
+        <span class="pip-live"><i></i>LIVE</span>
+        <span class="pip-sim">SIM</span>
+      </div>
+      <div class="pip-score"><b>CSK 163/4</b><span>15.2</span><em>50 off 28</em></div>
+      <button class="pip-expand" id="pip-expand" aria-label="Back to full player"><svg viewBox="0 0 24 24" width="14" height="14" fill="none"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    </div>
+
+    <div class="pip-replay" id="pip-replay" aria-hidden="true">
+      <div class="pip-replay-scrim"></div>
+      <div class="pip-replay-body">
+        <span class="pip-replay-tag"><i></i>SIMULATED REPLAY</span>
+        <b id="pip-replay-title">13.4 &middot; Gaikwad stumped</b>
+        <div class="pip-replay-bar"><span></span></div>
+        <button class="pip-replay-return" id="replay-return">Return to live</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="roombar" aria-hidden="true">
+    <button class="back" id="back">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to match
+    </button>
+    <span class="rb-div"></span>
+    <a class="rb-brand" href="index.html">matchlens</a>
+    <div class="rb-match">CSK v GT <span>&middot;</span> <b>15.2</b></div>
+    <div class="rb-right">
+      <span class="rb-sim">SIMULATED</span>
+      <span class="rb-live"><i></i>LIVE</span>
+      <span class="avatar small">R</span>
+    </div>
+  </header>
+
+  <button class="lens" id="lens">
+    <span class="lens-spark" aria-hidden="true">✦</span>
+    <span class="lens-copy"><b>1 thing to know</b><em>Rashid still has four balls</em></span>
+    <span class="lens-arrow" aria-hidden="true">&rarr;</span>
+  </button>
+
+  <div class="moment" id="moment" aria-hidden="true">
+    <div class="moment-panel" role="dialog" aria-modal="true" aria-labelledby="moment-title">
+      <header class="moment-head">
+        <div>
+          <div class="eyebrow"><span class="flare"></span>MOMENT &middot; 13.4 &middot; WICKET</div>
+          <h2 id="moment-title">Rashid took the anchor</h2>
+        </div>
+        <button class="close" id="moment-close" aria-label="Close moment">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <p class="moment-lede">Gaikwad had taken 27 off the previous ten balls. Rashid slowed it up, drew him past the line, and Jurel did the rest.</p>
+
+      <div class="pitch">
+        <svg viewBox="0 0 440 180" role="img" aria-label="Diagram: Rashid releases wide of off, the ball drifts past Gaikwad's outside edge and the keeper completes the stumping">
+          <rect x="0" y="0" width="440" height="180" fill="#0C0C0E"/>
+          <rect x="34" y="58" width="372" height="64" rx="2" fill="#141416" stroke="#2A2823"/>
+          <line x1="78" y1="58" x2="78" y2="122" stroke="#4A463E" stroke-width="1.4"/>
+          <line x1="78" y1="58" x2="70" y2="58" stroke="#6D675C" stroke-width="1.4"/>
+          <line x1="78" y1="122" x2="70" y2="122" stroke="#6D675C" stroke-width="1.4"/>
+          <line x1="360" y1="58" x2="360" y2="122" stroke="#4A463E" stroke-width="1.4"/>
+          <line x1="360" y1="58" x2="368" y2="58" stroke="#6D675C" stroke-width="1.4"/>
+          <line x1="360" y1="122" x2="368" y2="122" stroke="#6D675C" stroke-width="1.4"/>
+          <line x1="358" y1="76" x2="358" y2="104" stroke="#E8E2D6" stroke-width="2"/>
+          <line x1="362" y1="76" x2="362" y2="104" stroke="#E8E2D6" stroke-width="2"/>
+          <line x1="366" y1="76" x2="366" y2="104" stroke="#E8E2D6" stroke-width="2"/>
+          <path d="M96 84 C 190 60, 270 58, 330 82 S 356 96, 364 92" fill="none" stroke="#FF6A3D" stroke-width="1.8" stroke-dasharray="4 5"/>
+          <circle cx="96" cy="84" r="3.5" fill="#FF6A3D"/>
+          <circle cx="364" cy="92" r="3.5" fill="#FF6A3D"/>
+          <text x="96" y="38" fill="#A39D92" font-size="9" letter-spacing=".12em" font-family="Inter, sans-serif">RASHID</text>
+          <text x="330" y="150" fill="#A39D92" font-size="9" letter-spacing=".12em" font-family="Inter, sans-serif">GAIKWAD</text>
+          <text x="356" y="168" fill="#6F695E" font-size="8" letter-spacing=".1em" font-family="Inter, sans-serif">JUREL</text>
+          <line x1="330" y1="64" x2="336" y2="72" stroke="#E8E2D6" stroke-width="1.4"/>
+          <line x1="330" y1="72" x2="336" y2="64" stroke="#E8E2D6" stroke-width="1.4"/>
+          <text x="34" y="168" fill="#6F695E" font-size="8" letter-spacing=".1em" font-family="Inter, sans-serif">RELEASE &rarr; DRIFT &rarr; STUMPING</text>
+        </svg>
+      </div>
+
+      <div class="moment-stats">
+        <div><b>71 (43)</b><span>Gaikwad before the ball</span></div>
+        <div><b>68 off 38</b><span>the ask after it</span></div>
+        <div><b>10.7</b><span>required rate</span></div>
+      </div>
+
+      <div class="moment-actions">
+        <button class="primary" id="moment-replay">Watch replay</button>
+        <button class="ghost" id="moment-back">Back to the story</button>
+      </div>
+      <p class="moment-note">Inspect first. A replay takes over the match monitor and stays clearly labelled until you return to live.</p>
+    </div>
+  </div>
+
+  <div class="demo" id="demo">
+    <button class="demo-toggle" id="demo-toggle" aria-label="Prototype controls">◈</button>
+    <div class="demo-chips">
+      <span class="demo-label">CONCEPT 02 &middot; FOCUS ROOM</span>
+      <button data-state="watch" class="is-on">Watch</button>
+      <button data-state="insight">Insight</button>
+      <button data-state="catchup">Catch-up</button>
+      <button data-state="detail">Detail</button>
+      <button data-state="deeper">Deep dive</button>
+      <span class="demo-sep"></span>
+      <button id="demo-fs">Fullscreen</button>
+      <button id="demo-phone">Phone &nearr;</button>
+      <button id="demo-land">Landscape &nearr;</button>
+      <a href="01-lower-third.html">&larr; Concept 01</a>
+    </div>
+  </div>
+
+  <button class="theater-exit" id="theater-exit" hidden>Exit theater <span>Esc</span></button>
+</div>
+<script src="02-focus-room.js"></script>
+</body>
+</html>

@@ -13,3 +13,4 @@ if "DUCKDB_PATH" not in os.environ:
         os.environ["DUCKDB_PATH"] = str(default_db)
 
 from backend.app.main import app
+

@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "match-viewing": {
+      "targetKind": "existing-ui",
+      "projectId": "baaa828f-cc25-4d98-aefb-33e8d739e858",
+      "baselineDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4",
+      "activeDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "frontend/src/index.css:1:35",
+        "frontend/src/App.jsx",
+        "frontend/src/components/BroadcastBar.jsx",
+        "frontend/src/components/BroadcastStage.jsx",
+        "frontend/src/components/ScoreBug.jsx",
+        "frontend/src/components/TransportBar.jsx",
+        "frontend/src/components/TimelineScrubber.jsx",
+        "frontend/src/components/CompanionPanel.jsx",
+        "frontend/src/components/NormalFeed.jsx",
+        "frontend/src/components/AnalystFeed.jsx",
+        "frontend/src/components/CatchUpCard.jsx",
+        "frontend/src/components/MomentInspector.jsx"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "28f95045df3d4d77227fa1146c01821530cb47414afab5ceae467c4c08087199",
+        "frontend/src/index.css": "00385c3d76e4df3016b47165320163d3292e8c7636e80e2bdc39ba40d1d1e887",
+        "frontend/src/App.jsx": "efc59eba84aafdcc6e101ea1dafe2a96578629ef69614d0b257354d271a72c98",
+        "frontend/src/components/BroadcastBar.jsx": "1cd6fad35b4e26a9dfb0b7212f450956911d65ded1510c46906d0d9833697941",
+        "frontend/src/components/BroadcastStage.jsx": "4444dd86d78eaae1a90a2fa43b2c82033ffac07a380117af454f92e18f7c45bd",
+        "frontend/src/components/ScoreBug.jsx": "bfa86ba60c8bec161717852f6d94b549760257bf8275c31e5b3d1e8198a1fa70",
+        "frontend/src/components/TransportBar.jsx": "227417e6c75eb30f020f26c110b80dc35d325aa034083a6bfc9a42ce33ace207",
+        "frontend/src/components/TimelineScrubber.jsx": "9756502710695a14b3584fb797d5d792b948505a1d530ed1b200eb11d7d7cabf",
+        "frontend/src/components/CompanionPanel.jsx": "4516c532be68dad1ce24b06cf1f31a134ebafe67797e6656513cf46ca542c442",
+        "frontend/src/components/NormalFeed.jsx": "9f56e554847f69e72b46f07fba188e1000fdc380bcde8bbf85d5a97f1d5dd232",
+        "frontend/src/components/AnalystFeed.jsx": "4c6c235a6f3b091d72d74ece8a1a2656cf3d11bc22a2d263e8647ce087f81ebd",
+        "frontend/src/components/CatchUpCard.jsx": "9858979c457e9b35b50879a861cb8dcb71503ebc0ef563a8fc2b6bfd20ba5210",
+        "frontend/src/components/MomentInspector.jsx": "46ae4447539bf5b28aabb35bc3a43e220420161e6a95d180bd6cb15e2ae7debe"
+      },
+      "components": [
+        {
+          "name": "BroadcastBar",
+          "id": "7780d6fd-37d0-4b78-8ca3-c787c44d694e",
+          "sourcePath": "frontend/src/components/BroadcastBar.jsx"
+        }
+      ],
+      "drafts": {
+        "8a7e46c0-1a68-4375-a189-0afad943f5b4": {
+          "title": "MatchLens - Match Screen",
+          "visualDirection": "Current screen baseline"
+        },
+        "de60a51d-f276-497d-8bb4-6840f08faf1f": {
+          "title": "MatchLens - Clean Broadcast View",
+          "visualDirection": "Broadcast-first, larger video and simplified companion",
+          "parentDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4"
+        },
+        "c2b794f9-6a6e-4155-a647-75b453111c85": {
+          "title": "MatchLens - Workspace Redesign",
+          "visualDirection": "Structured match intelligence workspace",
+          "parentDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4"
+        },
+        "13db527c-58b7-44e4-a233-6038d5c9fdd7": {
+          "title": "MatchLens - Stadium Control Room",
+          "visualDirection": "Immersive stadium, forest green and floating controls",
+          "parentDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4"
+        },
+        "342be4c0-08ce-4224-96a0-57f9ccf4aea7": {
+          "title": "The Match Room - Editorial Replay",
+          "visualDirection": "Ivory editorial match centre",
+          "parentDraftId": "8a7e46c0-1a68-4375-a189-0afad943f5b4"
+        }
+      },
+      "updatedAt": "2026-12-06T17:51:13.678972+00:00"
+    }
+  }
+}

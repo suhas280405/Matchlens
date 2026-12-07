@@ -3,7 +3,12 @@ cskvgt.mp4
 .tmp-*
 __pycache__/
 *.pyc
+*.sqlite
 .pytest_cache/
 node_modules/
 dist/
 .vercel
+
+RCB VS MI Match - 54 Highlights IPL 2026 Bengaluru vs Mumbai Cri.mp4
+
+.superdesign/tmp/

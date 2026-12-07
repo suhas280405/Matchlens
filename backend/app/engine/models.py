@@ -93,6 +93,7 @@ class MatchState(BaseModel):
     overs_completed: float = 0.0
     legal_balls_bowled: int = 0
     balls_remaining: int = 120
+    overs_limit: float = 20.0
     target: Optional[int] = None
     runs_needed: Optional[int] = None
     crr: float = 0.0
@@ -135,9 +136,16 @@ class MatchTwinItem(BaseModel):
 
 
 class MatchTwinResult(BaseModel):
-    total_historical_matches: int
-    win_percentage: float
-    similar_matches: List[MatchTwinItem]
+    # Number of *distinct matches* inside the filter envelope (not checkpoint rows).
+    total_historical_matches: int = 0
+    # None when fewer than `min_sample_matches` distinct matches are available.
+    win_percentage: Optional[float] = None
+    has_enough_samples: bool = False
+    min_sample_matches: int = 10
+    # The exact envelope used, mirrored to the client so the UI can show it.
+    filters: Dict[str, Any] = Field(default_factory=dict)
+    note: str = ""
+    similar_matches: List[MatchTwinItem] = Field(default_factory=list)
 
 
 class HeadToHeadStats(BaseModel):

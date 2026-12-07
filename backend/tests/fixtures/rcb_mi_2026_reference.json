@@ -1,0 +1,412 @@
+{
+  "match_id": "1529297",
+  "date": "2026-05-10",
+  "target": 167,
+  "overs_limit": 20,
+  "winner": "Royal Challengers Bengaluru",
+  "sources": {
+    "scorecard": "https://www.cricbuzz.com/live-cricket-scorecard/152097/mi-vs-rcb-54th-match-ipl-2026",
+    "official": "https://www.iplt20.com/matches/9e131f2f-d6ad-4978-ad21-f15025b149a5/royal-challengers-bengaluru-vs-mumbai-indians/scorecard",
+    "deliveries": "backend/data/sample_matches/1529297.json"
+  },
+  "innings": [
+    {
+      "innings": 1,
+      "runs": 166,
+      "wickets": 7,
+      "extras": {
+        "legbyes": 3,
+        "wides": 3
+      },
+      "batters": {
+        "RD Rickelton": [
+          2,
+          4
+        ],
+        "RG Sharma": [
+          22,
+          10
+        ],
+        "Naman Dhir": [
+          47,
+          32
+        ],
+        "SA Yadav": [
+          0,
+          1
+        ],
+        "Tilak Varma": [
+          57,
+          42
+        ],
+        "WG Jacks": [
+          10,
+          10
+        ],
+        "RA Bawa": [
+          16,
+          14
+        ],
+        "C Bosch": [
+          5,
+          5
+        ],
+        "DL Chahar": [
+          1,
+          2
+        ]
+      },
+      "bowlers": {
+        "B Kumar": [
+          24,
+          23,
+          4,
+          0
+        ],
+        "JR Hazlewood": [
+          24,
+          33,
+          1,
+          0
+        ],
+        "Rasikh Salam": [
+          24,
+          42,
+          1,
+          0
+        ],
+        "R Shepherd": [
+          18,
+          18,
+          1,
+          0
+        ],
+        "KH Pandya": [
+          18,
+          26,
+          0,
+          0
+        ],
+        "Suyash Sharma": [
+          12,
+          21,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "innings": 2,
+      "runs": 167,
+      "wickets": 8,
+      "extras": {
+        "legbyes": 3,
+        "wides": 11,
+        "noballs": 1
+      },
+      "batters": {
+        "JG Bethell": [
+          27,
+          27
+        ],
+        "V Kohli": [
+          0,
+          1
+        ],
+        "D Padikkal": [
+          12,
+          11
+        ],
+        "RM Patidar": [
+          8,
+          8
+        ],
+        "KH Pandya": [
+          73,
+          46
+        ],
+        "JM Sharma": [
+          18,
+          12
+        ],
+        "TH David": [
+          0,
+          1
+        ],
+        "R Shepherd": [
+          4,
+          11
+        ],
+        "Rasikh Salam": [
+          3,
+          2
+        ],
+        "B Kumar": [
+          7,
+          2
+        ]
+      },
+      "bowlers": {
+        "DL Chahar": [
+          24,
+          33,
+          2,
+          0
+        ],
+        "JJ Bumrah": [
+          24,
+          20,
+          0,
+          0
+        ],
+        "C Bosch": [
+          24,
+          26,
+          4,
+          1
+        ],
+        "WG Jacks": [
+          12,
+          13,
+          0,
+          0
+        ],
+        "AM Ghazanfar": [
+          18,
+          33,
+          1,
+          0
+        ],
+        "RA Bawa": [
+          18,
+          39,
+          1,
+          0
+        ]
+      }
+    }
+  ],
+  "positions": [
+    [
+      1,
+      6,
+      37,
+      53,
+      3
+    ],
+    [
+      1,
+      7,
+      43,
+      57,
+      3
+    ],
+    [
+      1,
+      12,
+      74,
+      102,
+      3
+    ],
+    [
+      1,
+      20,
+      123,
+      166,
+      7
+    ],
+    [
+      2,
+      18,
+      238,
+      149,
+      7
+    ],
+    [
+      2,
+      19,
+      244,
+      152,
+      7
+    ],
+    [
+      2,
+      20,
+      254,
+      167,
+      8
+    ]
+  ],
+  "key_moments": [
+    {
+      "event_index": 17,
+      "innings": 1,
+      "over_zero_based": 2,
+      "delivery_ordinal": 6,
+      "player_out": "RG Sharma",
+      "batter": "RG Sharma",
+      "bowler": "B Kumar",
+      "before": [
+        28,
+        1
+      ],
+      "after": [
+        28,
+        2
+      ]
+    },
+    {
+      "event_index": 18,
+      "innings": 1,
+      "over_zero_based": 2,
+      "delivery_ordinal": 7,
+      "player_out": "SA Yadav",
+      "batter": "SA Yadav",
+      "bowler": "B Kumar",
+      "before": [
+        28,
+        2
+      ],
+      "after": [
+        28,
+        3
+      ]
+    },
+    {
+      "event_index": 76,
+      "innings": 1,
+      "over_zero_based": 12,
+      "delivery_ordinal": 3,
+      "player_out": "Naman Dhir",
+      "batter": "Naman Dhir",
+      "bowler": "Rasikh Salam",
+      "before": [
+        110,
+        3
+      ],
+      "after": [
+        110,
+        4
+      ]
+    },
+    {
+      "event_index": 199,
+      "innings": 2,
+      "over_zero_based": 12,
+      "delivery_ordinal": 1,
+      "player_out": "JG Bethell",
+      "batter": "JG Bethell",
+      "bowler": "C Bosch",
+      "before": [
+        94,
+        3
+      ],
+      "after": [
+        94,
+        4
+      ]
+    },
+    {
+      "event_index": 223,
+      "innings": 2,
+      "over_zero_based": 15,
+      "delivery_ordinal": 5,
+      "player_out": "JM Sharma",
+      "batter": "JM Sharma",
+      "bowler": "C Bosch",
+      "before": [
+        131,
+        4
+      ],
+      "after": [
+        131,
+        5
+      ]
+    },
+    {
+      "event_index": 224,
+      "innings": 2,
+      "over_zero_based": 15,
+      "delivery_ordinal": 6,
+      "player_out": "TH David",
+      "batter": "TH David",
+      "bowler": "C Bosch",
+      "before": [
+        131,
+        5
+      ],
+      "after": [
+        131,
+        6
+      ]
+    },
+    {
+      "event_index": 237,
+      "innings": 2,
+      "over_zero_based": 17,
+      "delivery_ordinal": 6,
+      "player_out": "KH Pandya",
+      "batter": "KH Pandya",
+      "bowler": "AM Ghazanfar",
+      "before": [
+        149,
+        6
+      ],
+      "after": [
+        149,
+        7
+      ]
+    },
+    {
+      "event_index": 249,
+      "innings": 2,
+      "over_zero_based": 19,
+      "delivery_ordinal": 6,
+      "player_out": "R Shepherd",
+      "batter": "R Shepherd",
+      "bowler": "RA Bawa",
+      "before": [
+        157,
+        7
+      ],
+      "after": [
+        157,
+        8
+      ]
+    },
+    {
+      "event_index": 251,
+      "innings": 2,
+      "over_zero_based": 19,
+      "delivery_ordinal": 8,
+      "player_out": "",
+      "batter": "B Kumar",
+      "bowler": "RA Bawa",
+      "before": [
+        158,
+        8
+      ],
+      "after": [
+        164,
+        8
+      ]
+    },
+    {
+      "event_index": 253,
+      "innings": 2,
+      "over_zero_based": 19,
+      "delivery_ordinal": 10,
+      "player_out": "",
+      "batter": "Rasikh Salam",
+      "bowler": "RA Bawa",
+      "before": [
+        165,
+        8
+      ],
+      "after": [
+        167,
+        8
+      ]
+    }
+  ]
+}

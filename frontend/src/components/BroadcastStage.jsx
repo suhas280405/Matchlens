@@ -3,6 +3,7 @@ import { Play } from 'lucide-react';
 import ScoreBug from './ScoreBug';
 import YouTubeFeed from './YouTubeFeed';
 import { shortTeam } from '../lib/matchView';
+import IndependentHighlightsStage from './IndependentHighlightsStage';
 
 function StandbySlate() {
   return (
@@ -29,7 +30,11 @@ export default function BroadcastStage({
   onYouTubeReady,
   onYouTubeError,
   onYouTubeEnded,
+  highlightClipOpen,
 }) {
+  if (String(state?.match_id) === '1529297') {
+    return <IndependentHighlightsStage state={state} clipOpen={highlightClipOpen} />;
+  }
   const youtubeActive = youtubeStatus === 'ready';
   const standby = videoFailed && !youtubeActive;
 

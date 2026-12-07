@@ -1,10 +1,11 @@
+import asyncio
 import os
 import json
 from typing import Optional, Dict, Any
 from .schemas import CatchUpResponse, MomentExplainerResponse
 from .prompts import CATCHUP_SYSTEM_PROMPT, MOMENT_EXPLAINER_PROMPT
 from ..engine.models import MatchState, DeliveryEvent, HeadToHeadStats
-from ..config import GEMINI_API_KEY
+from ..config import GEMINI_API_KEY, CATCHUP_GEMINI_MODEL, CATCHUP_GEMINI_TIMEOUT_SECONDS
 
 
 class GeminiService:
@@ -15,7 +16,7 @@ class GeminiService:
             try:
                 import google.generativeai as genai
                 genai.configure(api_key=self.api_key)
-                self.client = genai.GenerativeModel("gemini-1.5-flash")
+                self.client = genai.GenerativeModel(CATCHUP_GEMINI_MODEL)
             except Exception as e:
                 print(f"Warning: Could not initialize Gemini client: {e}")
 
@@ -48,9 +49,10 @@ class GeminiService:
                 JSON format keys required: headline, story_so_far, turning_point, current_equation, key_factors (list of strings).
                 """
 
-                response = self.client.generate_content(
+                response = await asyncio.to_thread(self.client.generate_content,
                     f"{CATCHUP_SYSTEM_PROMPT}\n\n{user_prompt}",
-                    generation_config={"response_mime_type": "application/json"}
+                    generation_config={"response_mime_type": "application/json"},
+                    request_options={"timeout": CATCHUP_GEMINI_TIMEOUT_SECONDS}
                 )
                 parsed = json.loads(response.text)
                 return CatchUpResponse(**parsed)
@@ -69,7 +71,8 @@ class GeminiService:
         if self.client:
             try:
                 prompt_data = {
-                    "delivery": delivery.model_dump(),
+                    "delivery": {**delivery.model_dump(exclude={"over"}), "over_number": delivery.over + 1},
+                    "history_scope": "Full archive aggregate, including this match and later matches; never call these prior encounters",
                     "score_at_moment": f"{state.runs}/{state.wickets} (Ov {state.overs_completed})",
                     "head_to_head": h2h.model_dump() if h2h else None,
                     "target": state.target,
@@ -83,9 +86,10 @@ class GeminiService:
                 JSON format keys required: moment_headline, tactical_context, leverage_explanation, historical_note.
                 """
 
-                response = self.client.generate_content(
+                response = await asyncio.to_thread(self.client.generate_content,
                     f"{MOMENT_EXPLAINER_PROMPT}\n\n{user_prompt}",
-                    generation_config={"response_mime_type": "application/json"}
+                    generation_config={"response_mime_type": "application/json"},
+                    request_options={"timeout": CATCHUP_GEMINI_TIMEOUT_SECONDS}
                 )
                 parsed = json.loads(response.text)
                 return MomentExplainerResponse(**parsed)
@@ -99,7 +103,12 @@ class GeminiService:
         bowling = state.bowling_team
         score = f"{state.runs}/{state.wickets} in {state.overs_completed} ov"
 
-        if state.current_innings == 1:
+        if state.status == "COMPLETED":
+            headline = f"{state.winner or 'Match'} win - {batting} finish at {score}"
+            story = f"{batting} finished at {score}. The recorded result is {state.winner or 'no result'}."
+            turning_point = state.momentum_events[-1].description if state.momentum_events else "The final passage settled the match."
+            current_eq = f"Match complete: {state.winner or 'no result'}."
+        elif state.current_innings == 1:
             headline = f"{batting} reach {score} setting the target against {bowling}"
             story = f"{batting} are batting first at {state.venue}. They have navigated {state.overs_completed} overs at a Current Run Rate of {state.crr}."
             turning_point = state.momentum_events[-1].description if state.momentum_events else f"Powerplay yielded {state.rolling_stats.powerplay_runs} runs."
@@ -131,7 +140,7 @@ class GeminiService:
         state: MatchState,
         h2h: Optional[HeadToHeadStats]
     ) -> MomentExplainerResponse:
-        ball_desc = f"Over {delivery.over}.{delivery.ball}: {delivery.bowler} to {delivery.batter}"
+        ball_desc = f"Over {delivery.over + 1}.{delivery.ball}: {delivery.bowler} to {delivery.batter}"
         
         if delivery.is_wicket:
             headline = f"Crucial breakthrough: {delivery.player_dismissed} dismissed ({delivery.dismissal_kind})"

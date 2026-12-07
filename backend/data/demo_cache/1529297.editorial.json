@@ -1,0 +1,72 @@
+{
+  "match_id": "1529297",
+  "reviewed_on": "2026-12-07",
+  "sources": {
+    "match_facts": {"title": "Cricbuzz match facts and confirmed XIs", "url": "https://www.cricbuzz.com/cricket-match-facts/152097/rcb-vs-mi-54th-match-indian-premier-league-2026"},
+    "scorecard": {"title": "Cricbuzz scorecard", "url": "https://www.cricbuzz.com/live-cricket-scorecard/152097/mi-vs-rcb-54th-match-ipl-2026"},
+    "pitch_preview": {"title": "Business Standard match pitch preview", "url": "https://www.business-standard.com/cricket/ipl/ipl-2026-rcb-vs-mi-pitch-report-highest-score-raipur-stadium-stats-126050900700_1.html", "published_at": "2026-05-10T13:02:00+05:30", "updated_at": "2026-05-10T19:11:00+05:30"},
+    "weather_preview": {"title": "Times of India match weather preview", "url": "https://timesofindia.indiatimes.com/sports/cricket/ipl/ipl-2026/today-ipl-match-csk-vs-lsg-predicted-playing-xi-head-to-head-toss-timing-pitch-report-raipur-weather-update/articleshow/130985890.cms", "published_at": "2026-05-10T12:19:00+05:30"},
+    "post_match": {"title": "Cricbuzz post-match player interviews", "url": "https://www.cricbuzz.com/live-cricket-scores/152097/54th-match-indian-premier-league-2026", "availability": "post_match"},
+    "auction": {"title": "Official IPL 2025 auction list, player styles only", "url": "https://www.iplt20.com/cms/files/jot2qw8s50z1/6E2lO7kLr5D84oVOWK5ObY/528abc7f4c308e5454e22988a2081107/IPL_2025_Auction_List_Nov_19.pdf"},
+    "rohit": {"title": "MI Rohit Sharma profile", "url": "https://www.mumbaiindians.com/players/3852-rohit-sharma-profile"},
+    "bumrah": {"title": "BCCI Jasprit Bumrah profile", "url": "https://www.bcci.tv/players/352688d9-2f4c-4f66-a8fd-5538d4facaba/jasprit-bumrah"},
+    "tilak": {"title": "MI Tilak Varma profile", "url": "https://www.mumbaiindians.com/players/70761------------profile"},
+    "surya": {"title": "MI Suryakumar Yadav profile", "url": "https://www.mumbaiindians.com/players/11803-----------------profile"},
+    "raghu": {"title": "MI Raghu Sharma profile", "url": "https://www.mumbaiindians.com/players/67726-raghu-sharma-profile"},
+    "kohli": {"title": "RCB Virat Kohli profile", "url": "https://www.royalchallengers.com/rcb-squad/virat-kohli"},
+    "patidar": {"title": "RCB Rajat Patidar profile", "url": "https://www.royalchallengers.com/rcb-squad/rajat-patidar"}
+  },
+  "scheduled_start": "2026-05-10T19:30:00+05:30",
+  "starting_xi_source": "match_facts",
+  "starting_xi": {
+    "Royal Challengers Bengaluru": ["V Kohli", "JG Bethell", "RM Patidar", "JM Sharma", "TH David", "R Shepherd", "KH Pandya", "B Kumar", "JR Hazlewood", "Suyash Sharma", "Rasikh Salam"],
+    "Mumbai Indians": ["RG Sharma", "RD Rickelton", "Naman Dhir", "SA Yadav", "Tilak Varma", "WG Jacks", "RA Bawa", "C Bosch", "DL Chahar", "JJ Bumrah", "AM Ghazanfar"]
+  },
+  "conditions": {
+    "pitch": {"status": "reported_forecast", "label": "Pre-match pitch report", "summary": "Early seam movement and bounce were expected, with batting becoming easier once players settled.", "source_ids": ["pitch_preview"], "synthetic": false},
+    "weather": {"status": "reported_forecast", "label": "Match-day weather outlook", "summary": "The preview expected afternoon showers to clear before play, with evening humidity around 45–65%.", "humidity_pct_range": [45, 65], "temperature_c": null, "source_ids": ["weather_preview"], "synthetic": false},
+    "dew": {"status": "reported_forecast", "label": "Dew outlook", "summary": "Dew was a pre-match possibility. Its actual presence and severity have not been verified.", "observed": null, "source_ids": ["weather_preview"], "synthetic": false},
+    "toss_reasoning": {"status": "tactical_interpretation", "label": "Why bowling first could appeal", "summary": "New-ball assistance and potentially easier chasing conditions provide a plausible reason to field first. This is an analyst interpretation, not a captain quote.", "source_ids": ["pitch_preview"], "synthetic": false}
+  },
+  "post_match_context": [
+    {"status": "reported_observation", "summary": "Patidar described the surface as two-paced with uneven bounce.", "source_ids": ["post_match"], "synthetic": false},
+    {"status": "reported_explanation", "summary": "Suryakumar said Bawa had practised the closing-over role and was trusted with that responsibility.", "source_ids": ["post_match"], "synthetic": false}
+  ],
+  "demo_scenarios": [
+    {"id": "next_over_runs", "status": "synthetic_scenario", "label": "What if the next over costs 6, 8 or 12?", "assumed_next_over_runs": [6, 8, 12], "synthetic": true, "note": "Hypothetical inputs for arithmetic, not predictions of the next over."},
+    {"id": "heavier_dew", "status": "synthetic_scenario", "label": "What if dew becomes heavier?", "summary": "Explore the possible challenge of gripping a wet ball. No numerical impact or win-probability change is assumed.", "synthetic": true}
+  ],
+  "player_metadata_columns": ["display_name", "batting_hand", "bowling_style", "bowling_group", "source_id"],
+  "player_metadata": {
+    "RG Sharma": ["Rohit Sharma", "right", "off break", "spin", "rohit"],
+    "RD Rickelton": ["Ryan Rickelton", "left", null, null, "auction"],
+    "Naman Dhir": ["Naman Dhir", "right", "right-arm off spin", "spin", "auction"],
+    "SA Yadav": ["Suryakumar Yadav", "right", "right-arm medium", "pace", "surya"],
+    "Tilak Varma": ["Tilak Varma", "left", "off break", "spin", "tilak"],
+    "WG Jacks": ["Will Jacks", "right", "right-arm off spin", "spin", "auction"],
+    "RA Bawa": ["Raj Angad Bawa", "left", "right-arm fast medium", "pace", "auction"],
+    "C Bosch": ["Corbin Bosch", "right", "right-arm fast", "pace", "auction"],
+    "DL Chahar": ["Deepak Chahar", "right", "right-arm fast medium", "pace", "auction"],
+    "JJ Bumrah": ["Jasprit Bumrah", "right", "right-arm fast medium", "pace", "bumrah"],
+    "AM Ghazanfar": ["Allah Ghazanfar", "right", "right-arm off spin", "spin", "auction"],
+    "Raghu Sharma": ["Raghu Sharma", "right", "leg break", "spin", "raghu"],
+    "V Kohli": ["Virat Kohli", "right", "medium pace", "pace", "kohli"],
+    "JG Bethell": ["Jacob Bethell", "left", "left-arm orthodox", "spin", "auction"],
+    "RM Patidar": ["Rajat Patidar", "right", null, null, "patidar"],
+    "JM Sharma": ["Jitesh Sharma", "right", null, null, "auction"],
+    "TH David": ["Tim David", "right", "right-arm off spin", "spin", "auction"],
+    "KH Pandya": ["Krunal Pandya", "left", "left-arm orthodox", "spin", "auction"],
+    "R Shepherd": ["Romario Shepherd", "right", "right-arm fast", "pace", "auction"],
+    "Rasikh Salam": ["Rasikh Salam Dar", "right", "right-arm fast medium", "pace", "auction"],
+    "B Kumar": ["Bhuvneshwar Kumar", "right", "right-arm fast medium", "pace", "auction"],
+    "JR Hazlewood": ["Josh Hazlewood", "left", "right-arm fast medium", "pace", "auction"],
+    "Suyash Sharma": ["Suyash Sharma", "right", "right-arm leg spin", "spin", "auction"],
+    "D Padikkal": ["Devdutt Padikkal", "left", null, null, "auction"]
+  },
+  "limits": [
+    "Weather is a published forecast, not an observed stadium measurement; exact temperature and observed dew remain unavailable.",
+    "Player profiles were reviewed on 7 December 2026; only stable hand/style fields are used, not current career totals, team roles or future form.",
+    "Pace/spin splits classify the bowler, not the actual delivery type. Historical bowlers outside this reviewed roster remain unclassified.",
+    "No ball-tracking data, field maps or validated predictive model are included."
+  ]
+}
