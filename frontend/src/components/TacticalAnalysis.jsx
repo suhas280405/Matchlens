@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { tacticalWindow, summarizeTactics } from '../lib/tacticalAnalysis';
+import BowlingAnalysis from './BowlingAnalysis';
 import { shortTeam } from '../lib/matchView';
 
 const rate = value => value == null ? '—' : value.toFixed(2);
@@ -36,6 +37,7 @@ export default function TacticalAnalysis({ data }) {
       </>}
       <details className="cache-secondary"><summary>Deliveries in this window ({window.recent.length})</summary><ol className="tactic-deliveries">{window.recent.map(e => <li key={e.delivery_index}><span>Over {e.over + 1} · delivery {e.delivery_in_over}</span><strong>{e.wicket ? 'W · ' : ''}{e.runs} run{e.runs === 1 ? '' : 's'}{!e.legal ? ` · ${e.extra_type === 'wides' ? 'wide' : 'no-ball'}` : ''}</strong></li>)}</ol></details>
     </>}
+    <BowlingAnalysis data={data} />
     <details className="cache-secondary"><summary>How these figures are calculated</summary><p className="cache-note">A dot is a legal delivery with zero team runs. Recent windows count legal balls and include all extras after the preceding legal ball, including any trailing wides or no-balls. Run rate uses team runs per six legal balls. Boundary runs count recorded bat boundaries, excluding non-boundary fours or sixes; boundary share uses all team runs. Only replayed deliveries in the current innings are included.</p></details>
   </>;
 }

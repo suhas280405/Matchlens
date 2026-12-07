@@ -98,6 +98,7 @@ def build():
         person["metadata_status"] = "sourced_profile"
     history = {pid: {"opponent_batting": {}, "opponent_bowling": {}, "recent_batting": [], "recent_bowling": []} for pid in roster}
     matchups, checkpoints, venue_matches, meetings = {}, [], [], []
+    pressure_deliveries = defaultdict(list)
     historical_files = 0
     manifest = hashlib.sha256()
     for raw_path in sorted((ROOT / "backend/data/raw/matches").glob("*.json")):
@@ -124,6 +125,12 @@ def build():
             for over in inn["overs"]:
                 for delivery in over["deliveries"]:
                     batter, bowler = names[delivery["batter"]], names[delivery["bowler"]]
+                    if (batter in roster and inn_num == 2 and target.get("overs") == 20
+                        and innings_totals and target.get("runs") == innings_totals[0] + 1
+                        and outcome.get("winner") and outcome.get("result") != "tie"
+                        and not outcome.get("method") and legal_balls < 120 and score < target["runs"]):
+                        pressure_deliveries[batter].append((raw_path.stem, 120 - legal_balls,
+                            wickets, target["runs"] - score, delivery))
                     score += delivery["runs"]["total"]
                     extras = delivery.get("extras", {})
                     legal_balls += int(not extras.get("wides") and not extras.get("noballs"))
@@ -186,10 +193,14 @@ def build():
     active = {team: list(names) for team, names in editorial["starting_xi"].items()}
     substitutions = []
     boundary_runs = []
+    bowling_events = []
     ordinal = 0
     for innings, inn in enumerate(demo["innings"], 1):
         for over in inn["overs"]:
             for ball, delivery in enumerate(over["deliveries"], 1):
+                extra = delivery.get("extras", {})
+                bowling_events.append({"bowler_runs": delivery["runs"]["batter"] + extra.get("wides", 0) + extra.get("noballs", 0),
+                    "bowler_wickets": sum(w["kind"] in BOWLER_WICKETS for w in delivery.get("wickets", []))})
                 batter_runs = delivery["runs"]["batter"]
                 boundary_runs.append(batter_runs if batter_runs in (4, 6) and not delivery["runs"].get("non_boundary") else 0)
                 for substitution in delivery.get("replacements", {}).get("match", []):
@@ -213,7 +224,7 @@ def build():
                            "delivery_in_over": event.ball, "non_striker": event.non_striker,
                            "player_dismissed": event.player_dismissed, "extra_type": event.extra_type,
                            "runs": event.runs_total, "batter_runs": event.runs_batter,
-                           "boundary_runs": boundary_runs[index - 1],
+                           "boundary_runs": boundary_runs[index - 1], **bowling_events[index - 1],
                            "legal": event.extra_type not in ("wides", "noballs"),
                            "wicket": event.is_wicket, "batter": event.batter, "bowler": event.bowler})
         state = feed.get_current_state()
@@ -245,6 +256,18 @@ def build():
                     "active_lineups": {team: list(names) for team, names in active.items()},
                     "bowling_resources": resources}
         snapshot["match_twins"] = match_twins(snapshot, checkpoints)
+        pressure = []
+        if snapshot["innings"] == 2 and snapshot["runs_needed"] > 0 and snapshot["balls_remaining"] > 0 and snapshot["wickets"] < 10:
+            for name in snapshot["current_batters"]:
+                pid = ids[name]
+                values = {**metric(), "match_ids": set()}
+                for mid, balls_left, wkts, needed, delivery in pressure_deliveries[pid]:
+                    if (abs(balls_left - snapshot["balls_remaining"]) <= 12 and abs(wkts - snapshot["wickets"]) <= 2
+                        and abs(needed - snapshot["runs_needed"]) <= max(6, round(snapshot["runs_needed"] * .25))):
+                        values["match_ids"].add(mid)
+                        count_ball(values, delivery)
+                pressure.append({"player_id": pid, "name": name, **finish(values)})
+        snapshot["similar_situation_batters"] = pressure
         snapshots.append(snapshot)
     return {"schema_version": 1, "match_id": MATCH_ID,
         "built_at_utc": datetime.now(timezone.utc).isoformat(),

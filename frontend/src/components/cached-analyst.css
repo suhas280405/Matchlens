@@ -86,3 +86,6 @@
 .visual-over-row strong { text-align: right; font-size: 12px; }
 .visual-team { display: block; margin-top: 3px; }
 .cache-label input[type=range] { width: 100%; min-height: 44px; accent-color: #67e8f9; }
+
+.tactic-reading { padding-left: 18px; color: #bac8da; }
+.tactic-reading li { padding: 5px 0; }

@@ -5,16 +5,13 @@ import './cached-analyst.css';
 import PlayerIntelligence from './PlayerIntelligence';
 import TacticalAnalysis from './TacticalAnalysis';
 import VisualAnalytics from './VisualAnalytics';
+import HistoricalComparisons from './HistoricalComparisons';
 
 function Section({ title, summary, children, open = false }) {
   return <details className="cache-section" open={open || undefined}>
     <summary><strong>{title}</strong><span>{summary}</span></summary>
     <div className="cache-section-content">{children}</div>
   </details>;
-}
-
-function Stats({ values }) {
-  return <dl className="cache-stats">{values.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value ?? '—'}</dd></div>)}</dl>;
 }
 
 export default function CachedAnalyst({ state, children }) {
@@ -68,8 +65,8 @@ export default function CachedAnalyst({ state, children }) {
     <Section title="Player intelligence & matchups" summary="Opponent records · recent form · duels" open>
       <PlayerIntelligence key={matchId} data={result} />
     </Section>
-    <Section title="Historical match twins" summary={twins ? `${twins.sample_matches} comparable chases` : 'Available during the chase'}>
-      {twins ? <><Stats values={ [['Chases', twins.sample_matches], ['Chase success', twins.historical_chase_success_pct == null ? 'Small sample' : `${twins.historical_chase_success_pct}%`]]} /><p className="cache-note">Historical comparison, not live win probability. Window: ±12 balls, ±2 wickets, ±{twins.filters.runs_tolerance} runs.</p>{twins.examples.map(t => <div className="cache-twin" key={t.match_id}><strong>{shortTeam(t.batting_team)} vs {shortTeam(t.bowling_team)} · {t.date.slice(0, 4)}</strong><p>{t.runs_needed} off {t.balls_remaining} · {t.wickets} down</p><small>{t.chase_won ? 'Chase completed' : 'Target defended'}</small></div>)}</> : <p className="cache-note">Comparable chase situations appear once a chase is in progress.</p>}
+    <Section title="Historical intelligence" summary={twins ? `${twins.sample_matches} comparable chases` : 'Match twins · team history'}>
+      <HistoricalComparisons key={matchId} data={result} />
     </Section>
     <Section title="Visual analytics" summary="Progression · rates · partnerships · phases">
       <VisualAnalytics key={matchId} data={result} />
