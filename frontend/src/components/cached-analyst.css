@@ -60,3 +60,16 @@
 .player-duel { border-top: 1px solid #3a4960; margin-top: 18px; }
 .cache-frame { position: relative; }
 .cache-pending { position: absolute; inset: 0 0 auto; }
+.tactic-equation { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; padding: 12px; background: #121f32; border-left: 2px solid #22d3ee; }
+.tactic-equation strong { font-size: 22px; font-variant-numeric: tabular-nums; }
+.tactic-equation span { color: #bac8da; font-size: 12px; }
+.tactic-change { border-left: 2px solid #67e8f9; padding-left: 10px; }
+.tactic-run-mix { display: flex; height: 8px; gap: 2px; overflow: hidden; border-radius: 4px; margin: 14px 0; }
+.tactic-boundaries { background: #22d3ee; }
+.tactic-other { background: #a78bfa; }
+.tactic-extras { background: #fbbf24; }
+.tactic-legend { list-style: none; padding: 0; color: #bac8da; font-size: 12px; }
+.tactic-legend li { display: flex; align-items: center; gap: 8px; margin: 8px 0; }
+.tactic-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+.tactic-deliveries { list-style: none; padding: 0; font-size: 12px; }
+.tactic-deliveries li { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 8px 0; border-bottom: 1px solid #283449; }

@@ -185,10 +185,13 @@ def build():
     partnership_innings, partnership_runs, partnership_balls = 1, 0, 0
     active = {team: list(names) for team, names in editorial["starting_xi"].items()}
     substitutions = []
+    boundary_runs = []
     ordinal = 0
     for innings, inn in enumerate(demo["innings"], 1):
         for over in inn["overs"]:
             for ball, delivery in enumerate(over["deliveries"], 1):
+                batter_runs = delivery["runs"]["batter"]
+                boundary_runs.append(batter_runs if batter_runs in (4, 6) and not delivery["runs"].get("non_boundary") else 0)
                 for substitution in delivery.get("replacements", {}).get("match", []):
                     substitutions.append({"effective_delivery_index": ordinal + 1, **substitution})
                 ordinal += 1
@@ -210,6 +213,7 @@ def build():
                            "delivery_in_over": event.ball, "non_striker": event.non_striker,
                            "player_dismissed": event.player_dismissed, "extra_type": event.extra_type,
                            "runs": event.runs_total, "batter_runs": event.runs_batter,
+                           "boundary_runs": boundary_runs[index - 1],
                            "legal": event.extra_type not in ("wides", "noballs"),
                            "wicket": event.is_wicket, "batter": event.batter, "bowler": event.bowler})
         state = feed.get_current_state()

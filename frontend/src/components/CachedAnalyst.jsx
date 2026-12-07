@@ -3,6 +3,7 @@ import { fetchAnalystCache } from '../services/api';
 import { shortTeam } from '../lib/matchView';
 import './cached-analyst.css';
 import PlayerIntelligence from './PlayerIntelligence';
+import TacticalAnalysis from './TacticalAnalysis';
 
 function Section({ title, summary, children, open = false }) {
   return <details className="cache-section" open={open || undefined}>
@@ -54,6 +55,9 @@ export default function CachedAnalyst({ state, children }) {
 
   return <div className="cache-frame">{!aligned && <div className="cache-loading cache-pending" role="status">{error || 'Updating analysis for this delivery…'}<button onClick={() => setRevision(v => v + 1)}>Refresh analysis</button></div>}<div className="cached-analyst" style={{ visibility: aligned ? 'visible' : 'hidden' }} inert={!aligned} aria-hidden={!aligned}>
     <div className="cache-match"><span>IPL 2026 · MATCH 54</span><strong>RCB vs MI · Raipur</strong><small>10 May · Analysis at {s.overs} overs</small></div>
+    <Section title="Live tactical analysis" summary="Dot pressure · acceleration · boundary contribution" open>
+      <TacticalAnalysis key={matchId} data={result} />
+    </Section>
     <Section title="Bowling resources" summary={`${s.balls_remaining} balls left`} open>
       <p className="cache-note">{shortTeam(s.bowling_team)} · Remaining quota; availability depends on the captain.</p>
       {s.bowling_resources.filter(p => p.used_in_innings).map(p => <div className="cache-resource" key={p.player_id}>
