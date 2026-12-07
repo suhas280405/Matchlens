@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="MatchLens — a quiet companion for the moments that matter. Interactive frontend concept.">
+  <title>MatchLens · On Cue</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-palette="glacier" data-type="modern">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="MatchLens home"><span class="lens-mark" aria-hidden="true"><i></i></span>MatchLens<span class="brand-period">.</span></a>
+      <div class="header-match"><strong>CSK vs GT</strong><span>Final</span><span class="status-dot"></span><span>Simulated replay</span></div>
+      <button id="appearance-toggle" class="appearance-toggle" aria-expanded="false" aria-controls="appearance" hidden><span data-icon="sliders"></span><span>Appearance</span><span class="palette-indicator"></span></button>
+    </header>
+
+    <main>
+      <h1 class="sr-only">CSK vs GT match replay</h1>
+      <section id="watch-room" class="watch-room" aria-label="Match viewing experience">
+        <div class="viewing-grid">
+          <div class="player-column">
+            <div class="video-stage">
+              <video id="broadcast" src="../broadcast/cricket-action.webm" poster="footage-poster.jpg" preload="auto" muted playsinline loop aria-label="Illustrative cricket footage"></video>
+              <div class="stage-shade"></div>
+              <div class="stage-top"><span class="feed-label">Illustrative footage</span></div>
+              <button id="center-play" class="center-play" aria-label="Play demo footage"><span data-icon="play"></span></button>
+              <div id="video-status" class="video-status" role="status">Loading footage…</div>
+              <p id="video-error" class="video-error" role="alert" hidden>Footage unavailable. You can still explore the match context.</p>
+            </div>
+            <div id="player-message" class="player-message" role="status" hidden></div>
+            <div class="transport">
+              <input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek demo footage">
+              <div class="transport-row"><div class="transport-left"><button id="play" class="icon-button" aria-label="Play demo footage"><span data-icon="play"></span></button><button id="mute" class="icon-button" aria-label="Unmute footage"><span data-icon="volume-off"></span></button><span class="playback-time"><span id="elapsed">0:00</span> <span>/</span> <span id="duration">0:00</span></span><span class="transport-divider"></span><span class="playback-label">Demo footage</span></div><div class="transport-right"><button id="lens-toggle" class="lens-button" aria-expanded="false" aria-controls="companion"><span class="small-lens" aria-hidden="true"></span>Lens<span class="key-hint">L</span></button><button id="fullscreen" class="icon-button" aria-label="Enter fullscreen"><span data-icon="expand"></span></button></div></div>
+            </div>
+            <section class="simulator" aria-labelledby="simulator-title">
+              <div class="simulator-toolbar">
+                <div class="simulator-heading"><h2 id="simulator-title">Match simulator</h2><span id="simulation-state">Paused</span></div>
+                <div class="simulation-controls" role="group" aria-label="Match simulator controls">
+                  <button id="simulation-play" class="simulation-button simulation-primary" aria-pressed="false"><span data-icon="play"></span><span>Run</span></button>
+                  <button id="simulation-step" class="simulation-button"><span data-icon="step"></span>Next ball</button>
+                  <button id="simulation-jump" class="simulation-button"><span data-icon="forward"></span>Over 15</button>
+                  <div class="simulation-speeds" role="group" aria-label="Simulation speed"><button data-speed="1" aria-pressed="true" aria-label="1× simulation speed">1×</button><button data-speed="2" aria-pressed="false" aria-label="2× simulation speed">2×</button><button data-speed="5" aria-pressed="false" aria-label="5× simulation speed">5×</button></div>
+                  <button id="simulation-reset" class="icon-button" aria-label="Reset match simulation" title="Reset to the start of the chase"><span data-icon="reset"></span></button>
+                </div>
+              </div>
+              <div class="delivery-strip">
+                <div class="over-summary"><strong id="over-label">Over 14</strong><span id="over-summary">8 runs · completed</span></div>
+                <div id="over-deliveries" class="over-deliveries" role="group" aria-label="Deliveries in the displayed over"></div>
+                <p id="delivery-commentary" class="delivery-commentary">Select a ball for match context.</p>
+              </div>
+              <p id="simulation-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+            </section>
+
+          </div>
+          <aside id="companion" class="companion glass" aria-label="MatchLens companion" hidden>
+            <div class="companion-header"><span class="companion-name"><span class="small-lens"></span>Match Lens</span><button id="close-companion" class="icon-button" aria-label="Close Lens"><span data-icon="x"></span></button></div>
+            <div id="companion-content"></div>
+            <div class="companion-footer"><span class="status-dot"></span><span>Playback controls remain available</span></div>
+          </aside>
+        </div>
+      </section>
+      <div class="under-player"><div id="invitation" class="invitation" hidden><span class="insight-dot"></span><span>The chase just shifted.</span><button id="show-insight">Take a look <span data-icon="arrow-right"></span></button><button id="dismiss-insight" class="icon-button" aria-label="Dismiss insight"><span data-icon="x"></span></button></div><span>Recorded match data · independent footage <span class="footage-credit">· <a href="https://commons.wikimedia.org/wiki/File:Aythorpe_Roding_CC_v_Terling_CC,_Essex,_England_Video_4_bowler_hit_for_six.webm" target="_blank" rel="noreferrer">Acabashi</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></span></span><button id="trigger-moment" class="text-button">Preview a match insight<span data-icon="arrow-up-right"></span></button></div>
+    </main>
+  </div>
+
+  <section id="appearance" class="appearance glass" aria-label="Appearance lab" hidden>
+    <div class="lab-header"><div><span class="eyebrow">MAKE IT YOURS</span><h2>A different atmosphere.</h2></div><button id="close-appearance" class="icon-button" aria-label="Close appearance"><span data-icon="x"></span></button></div>
+    <p class="lab-description">Same quiet experience. A few different ways to feel it.</p>
+    <fieldset><legend>01 <span>Color story</span></legend><div id="palette-options" class="palette-options"></div><p id="palette-description" class="option-description"></p></fieldset>
+    <fieldset><legend>02 <span>Typography</span></legend><div class="type-options"><button data-type="modern" aria-pressed="true"><strong>Aa</strong><span>Modern</span><small>System sans</small></button><button data-type="geometric" aria-pressed="false"><strong>Aa</strong><span>Geometric</span><small>Outfit</small></button><button data-type="editorial" aria-pressed="false"><strong>Aa</strong><span>Editorial</span><small>Georgia + sans</small></button></div></fieldset>
+    <fieldset><legend>03 <span>Material</span></legend><div class="glass-label"><label for="glass-range">Glass intensity</label><output id="glass-value">Balanced</output></div><input id="glass-range" type="range" min="0" max="100" value="55"><div class="range-labels"><span>Solid & focused</span><span>Soft & translucent</span></div><div class="material-preview glass"><span class="small-lens"></span><div>Less noise. More match.<small>Context that knows its place.</small></div><span data-icon="arrow-up-right"></span></div></fieldset>
+    <div class="lab-bottom"><button id="reset-appearance" class="text-button">Reset to original</button><span>Saved on this device</span></div>
+  </section>
+  <script src="demo-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
