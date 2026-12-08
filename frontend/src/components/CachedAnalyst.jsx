@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { cloneElement, useEffect, useRef, useState } from 'react';
+import { cachedMatchTwin } from '../lib/cachedMatchTwin';
 import { fetchAnalystCache } from '../services/api';
 import { shortTeam } from '../lib/matchView';
 import './cached-analyst.css';
@@ -130,7 +131,7 @@ export default function CachedAnalyst({ state, children, active = true }) {
     </Section>
     {result.post_match_context.length > 0 && <Section title="Post-match explanations" summary="Reported statements">{result.post_match_context.map((item, i) => <div className="cache-condition" key={i}><p>{item.summary}</p>{sourceLinks(item)}</div>)}</Section>}
     </div>
-    <details className="cache-secondary"><summary>Existing analyst tools & leverage pivots</summary>{children}</details>
+    <details className="cache-secondary"><summary>Existing analyst tools & leverage pivots</summary>{cloneElement(children, { matchTwin: cachedMatchTwin(result) })}</details>
     <button className="cache-refresh" onClick={() => setRevision(v => v + 1)}>Refresh analysis</button>
   </div></div>;
 }

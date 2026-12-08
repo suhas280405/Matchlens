@@ -219,6 +219,7 @@ export default function App() {
   const wasPlayingBeforeInspect = useRef(false);
 
   const catchupRequestRef = useRef(0);
+  const analystRequestRef = useRef(0);
   const replayContextRef = useRef({ epoch: null, version: 0 });
 
   const receiveFeaturedState = useCallback((next) => {
@@ -449,9 +450,10 @@ export default function App() {
     if (!state) return;
 
     const contextVersion = replayContextRef.current.version;
+    const requestId = ++analystRequestRef.current;
     try {
 
-      const [twinData, h2hData] = await Promise.all([
+      const [twinData, h2hData] = await Promise.allSettled([
 
         fetchMatchTwin(),
 
@@ -463,10 +465,11 @@ export default function App() {
 
       ]);
 
-      if (contextVersion !== replayContextRef.current.version) return;
-      setMatchTwin(twinData);
+      if (contextVersion !== replayContextRef.current.version || requestId !== analystRequestRef.current) return;
+      // A failed matchup must not discard a successful history result.
+      setMatchTwin(twinData.status === 'fulfilled' ? twinData.value : null);
 
-      setH2h(h2hData);
+      setH2h(h2hData.status === 'fulfilled' ? h2hData.value : null);
 
     } catch (err) {
 
@@ -617,11 +620,8 @@ export default function App() {
 
 
 
-  // Load the right intelligence when the match or companion mode changes.
-
-  // Deliberately not keyed on the over: the rail no longer refreshes itself on
-
-  // every delivery, the viewer refreshes it manually.
+  // A seek starts a new generation and clears the old intelligence. Reload it
+  // for that cursor, and keep ordinary delivery updates aligned as well.
 
   useEffect(() => {
 
@@ -629,7 +629,9 @@ export default function App() {
 
     if (viewMode === 'analyst') loadAnalystData(matchState);
 
-  }, [screen, viewMode, matchState?.match_id, loadCatchup, loadAnalystData]);
+  }, [screen, viewMode, matchState?.match_id, matchState?.replay?.stream_id,
+    matchState?.replay?.generation, matchState?.replay?.position,
+    matchState?.current_innings, matchState?.legal_balls_bowled, loadAnalystData]);
 
 
 
