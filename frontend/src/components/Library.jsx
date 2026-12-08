@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useRef, useEffect } from 'react';
+import { demoLibrary } from '../data/demoLibrary';
 import {
   Aperture,
   CalendarDays,
@@ -41,17 +42,18 @@ function MatchCard({ match, onOpen, busy }) {
         className="match-card-hit"
         onClick={() => onOpen(match)}
         disabled={busy}
-        aria-label={`Watch replay: ${match.team1} versus ${match.team2}, ${match.season}`}
+        aria-label={`${match.static_preview ? 'Preview match' : 'Watch replay'}: ${match.team1} versus ${match.team2}, ${match.season}`}
       >
         <span className="match-card-art" aria-hidden="true">
           <span className="match-card-code">{shortTeam(match.team1)}</span>
           <span className="match-card-vs">vs</span>
           <span className="match-card-code">{shortTeam(match.team2)}</span>
           <span className="match-card-play">
-            <Play size={15} fill="currentColor" />
+            {match.static_preview ? <ChevronRight size={18} /> : <Play size={15} fill="currentColor" />}
           </span>
         </span>
         <span className="match-card-body">
+          {import.meta.env.VITE_STATIC_MATCH_PREVIEWS === 'true' && <span className={`match-availability${match.static_preview ? '' : ' interactive'}`}>{match.static_preview ? 'Static preview' : 'Interactive demo'}</span>}
           <span className="match-card-teams">
             {match.team1}
             <em>v</em>
@@ -72,7 +74,7 @@ function MatchCard({ match, onOpen, busy }) {
 
 function Hero({ match, onOpen, busy }) {
   return (
-    <section className="library-hero" style={teamStyle(match.team1, match.team2)}>
+    <section className="library-hero" id="featured-demo" style={teamStyle(match.team1, match.team2)}>
       <div className="hero-art" aria-hidden="true">
         <span className="hero-code hero-code-a">{shortTeam(match.team1)}</span>
         <span className="hero-code hero-code-b">{shortTeam(match.team2)}</span>
@@ -119,7 +121,7 @@ function Shelf({ id, title, subtitle, matches, onOpen, openingMatchId }) {
           <h2 className="shelf-title">{title}</h2>
           <p className="shelf-sub">{subtitle}</p>
         </div>
-        <span className="shelf-count">{matches.length} replays</span>
+        <span className="shelf-count">{matches.length} {matches.some(match => match.static_preview) ? 'matches' : 'replays'}</span>
       </div>
       <div className="shelf-row">
         {matches.map((match) => (
@@ -155,7 +157,7 @@ function LibrarySkeleton() {
 }
 
 export default function Library({
-  library,
+  library: sourceLibrary,
   isLoading,
   error,
   onRetry,
@@ -166,6 +168,18 @@ export default function Library({
   const [season, setSeason] = useState('all');
   const [team, setTeam] = useState(null);
   const [visible, setVisible] = useState(RESULT_PAGE_SIZE);
+  const staticPreviews = import.meta.env.VITE_STATIC_MATCH_PREVIEWS === 'true';
+  const library = useMemo(() => demoLibrary(sourceLibrary, staticPreviews), [sourceLibrary, staticPreviews]);
+  const [preview, setPreview] = useState(null);
+  const previewDialog = useRef(null);
+  useEffect(() => {
+    if (!preview) return;
+    const opener = document.activeElement;
+    const dialog = previewDialog.current;
+    dialog.showModal();
+    return () => { dialog.close(); opener?.focus(); };
+  }, [preview]);
+  const openMatch = match => match.static_preview ? setPreview(match) : onOpenMatch(match);
 
   const catalog = useMemo(() => library?.catalog || [], [library]);
   const collections = library?.collections || [];
@@ -232,6 +246,10 @@ export default function Library({
         </div>
 
         <nav className="library-links" aria-label="Library sections">
+          {staticPreviews ? <>
+            <button type="button" onClick={() => scrollToSection('featured-demo')}>Featured demo</button>
+            <button type="button" onClick={() => scrollToSection('shelf-previews')}>Match collection</button>
+          </> : <>
           <button type="button" onClick={() => scrollToSection('shelf-finals')}>
             Finals
           </button>
@@ -241,6 +259,7 @@ export default function Library({
           <button type="button" onClick={() => scrollToSection('shelf-recent')}>
             Recent
           </button>
+          </>}
           <button type="button" onClick={() => scrollToSection('team-browse')}>
             Teams
           </button>
@@ -319,7 +338,7 @@ export default function Library({
                     {team ? team : query.trim() ? `Results for “${query.trim()}”` : 'Replay library'}
                   </h2>
                   <p className="results-sub">
-                    {filtered.length} replay-verified {filtered.length === 1 ? 'match' : 'matches'}
+                    {filtered.length} {staticPreviews ? '' : 'replay-verified '}{filtered.length === 1 ? 'match' : 'matches'}
                     {season !== 'all' ? ` · IPL ${season}` : ''}
                   </p>
                 </div>
@@ -332,7 +351,7 @@ export default function Library({
               {filtered.length === 0 ? (
                 <div className="results-empty">
                   <Clapperboard size={22} aria-hidden="true" />
-                  <p>No replay-verified match matches these filters.</p>
+                  <p>{staticPreviews ? 'No matches found for these filters.' : 'No replay-verified match matches these filters.'}</p>
                   <button type="button" className="results-clear" onClick={clearFilters}>
                     Reset search
                   </button>
@@ -344,7 +363,7 @@ export default function Library({
                       <MatchCard
                         key={match.match_id}
                         match={match}
-                        onOpen={onOpenMatch}
+                        onOpen={openMatch}
                         busy={String(openingMatchId) === match.match_id}
                       />
                     ))}
@@ -367,7 +386,7 @@ export default function Library({
               {featured && (
                 <Hero
                   match={featured}
-                  onOpen={onOpenMatch}
+                  onOpen={openMatch}
                   busy={String(openingMatchId) === featured.match_id}
                 />
               )}
@@ -379,7 +398,7 @@ export default function Library({
                   title={collection.title}
                   subtitle={collection.subtitle}
                   matches={collection.matches}
-                  onOpen={onOpenMatch}
+                  onOpen={openMatch}
                   openingMatchId={openingMatchId}
                 />
               ))}
@@ -392,7 +411,7 @@ export default function Library({
                       Browse by team
                     </h2>
                     <p className="shelf-sub">
-                      Every franchise with a replay in the archive
+                      {staticPreviews ? 'Teams in the demo collection' : 'Every franchise with a replay in the archive'}
                     </p>
                   </div>
                   {team && (
@@ -436,14 +455,23 @@ export default function Library({
 
           <footer className="library-footer">
             <span>
-              {library.total_available.toLocaleString('en-IN')} replay-verified matches · ball-by-ball
-              archive
+              {staticPreviews ? '5 matches · 1 interactive demo · 4 static previews' : `${library.total_available.toLocaleString('en-IN')} replay-verified matches · ball-by-ball archive`}
             </span>
             <span className="library-footer-dot" aria-hidden="true" />
             <span>Simulated replays, not live streaming</span>
           </footer>
         </main>
       )}
+      <dialog ref={previewDialog} className="match-preview-dialog" aria-labelledby="preview-title" onClose={() => setPreview(null)}>
+        {preview && <>
+          <div className="preview-heading"><span className="match-availability">Static match preview</span><button type="button" aria-label="Close match preview" onClick={() => setPreview(null)}><X size={20} /></button></div>
+          <h2 id="preview-title">{preview.team1} <span>vs</span> {preview.team2}</h2>
+          <p className="preview-meta">IPL {preview.season}{preview.stage ? ` · ${preview.stage}` : ''} · {formatDate(preview.match_date)}</p>
+          <p className="preview-meta">{preview.venue}</p>
+          <p>This match is a static preview. To try replay controls, AI catch-up and Analyst mode, open the Mumbai Indians vs Royal Challengers Bengaluru demo.</p>
+          <button type="button" className="hero-cta" onClick={() => { setPreview(null); onOpenMatch(library.featured); }} disabled={Boolean(openingMatchId)}>Open RCB–MI demo <ChevronRight size={18} /></button>
+        </>}
+      </dialog>
     </div>
   );
 }

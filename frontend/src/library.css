@@ -5,6 +5,19 @@
 
 /* ---------- Brand splash ---------- */
 
+.match-availability { display: inline-flex; align-items: center; width: fit-content; margin-bottom: 10px; padding: 5px 9px; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
+.match-availability.interactive { color: var(--accent); border-color: var(--accent); }
+.match-preview-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; padding: clamp(22px, 5vw, 36px); border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card, #171c25); color: var(--text-main, #f1f5f9); box-shadow: 0 24px 80px #0008; }
+.match-preview-dialog::backdrop { background: #05080ed9; }
+.preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.preview-heading button { display: grid; place-items: center; min-width: 44px; min-height: 44px; background: transparent; border: 1px solid var(--border-color); color: inherit; border-radius: 10px; cursor: pointer; }
+.match-preview-dialog h2 { margin: 16px 0; font-size: clamp(24px, 4vw, 32px); line-height: 1.25; }
+.match-preview-dialog h2 span { display: block; padding: 8px 0; font-size: 16px; color: var(--text-muted); }
+.match-preview-dialog p { line-height: 1.65; margin: 14px 0; }
+.match-preview-dialog .preview-meta { font-size: 14px; color: var(--text-muted); }
+.match-preview-dialog .hero-cta { margin-top: 14px; }
+.match-preview-dialog button:focus-visible { outline: 2px solid var(--accent, #67c9ff); outline-offset: 4px; }
+
 .splash {
   position: fixed;
   inset: 0;
