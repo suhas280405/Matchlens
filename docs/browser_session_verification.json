@@ -82,5 +82,109 @@
       "after_sha256": "58163dd05f9f8d60671175456dda50d90d0a42271de4a15bc7b6da55fb9714d6"
     }
   },
-  "deployment_status": "pending"
+  "deployment_status": "live",
+  "deployed_commit": "913b5e95d4002df6d743abea67a202a8166fba83",
+  "service_id": "srv-dcbu7kmk1f9s73eunpn0",
+  "deploy_id": "dep-dcc0k459fdbs73d64beg",
+  "url": "https://matchlens-demo-us.onrender.com",
+  "live_four_user_check": {
+    "url": "https://matchlens-demo-us.onrender.com",
+    "users": 4,
+    "checks": {
+      "four_distinct_streams": true,
+      "independent_positions_and_socket_updates": [
+        31,
+        100,
+        238,
+        244
+      ],
+      "checkpoint_isolation": true,
+      "cross_session_checkpoint_delete_blocked": true,
+      "reset_does_not_affect_other_viewers": true,
+      "analyst_status": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "video": {
+        "status": 206,
+        "bytes": 1024,
+        "type": "video/mp4"
+      },
+      "socket_reconnect_retains_position": true
+    },
+    "recaps": [
+      {
+        "user": 1,
+        "from": 31,
+        "to": 32,
+        "seconds": 8.76,
+        "validation": {
+          "passed": true,
+          "source": "gemini",
+          "issues": []
+        },
+        "headline": "Mumbai Indians move to 45/3 in the sixth over"
+      },
+      {
+        "user": 2,
+        "from": 100,
+        "to": 101,
+        "seconds": 6.01,
+        "validation": {
+          "passed": true,
+          "source": "gemini",
+          "issues": []
+        },
+        "headline": "Tilak Varma hits a boundary after departure at 16.1"
+      },
+      {
+        "user": 3,
+        "from": 238,
+        "to": 239,
+        "seconds": 21.15,
+        "validation": {
+          "passed": true,
+          "source": "gemini",
+          "issues": []
+        },
+        "headline": "Royal Challengers Bengaluru chase moves to 150 for 7"
+      },
+      {
+        "user": 4,
+        "from": 244,
+        "to": 245,
+        "seconds": 12.97,
+        "validation": {
+          "passed": true,
+          "source": "gemini",
+          "issues": []
+        },
+        "headline": "Royal Challengers Bengaluru need 14 runs from 6 balls"
+      }
+    ],
+    "passed": true,
+    "read_retries": [],
+    "earlier_attempt": {
+      "status": "incomplete",
+      "reason": "HTTP state read timed out after 45 seconds; no writes retried"
+    }
+  },
+  "browser_checks": [
+    "Featured entry paused at 149/7 after 18.0 overs",
+    "Save checkpoint and advance one delivery",
+    "AI-assisted missed recap pinned to 238-239",
+    "Analyst overview reflects 150/7 at 18.1",
+    "Independent video playback and pause",
+    "Mapped Krunal wicket highlight playback",
+    "Return restores original footage and paused state",
+    "Page reload and reopening retain the same saved checkpoint"
+  ],
+  "limitations": [
+    "One short four-client run; not a sustained load test",
+    "Initial run had a 45-second HTTP read timeout; complete rerun passed with no retries",
+    "Existing free-plan cold starts, media bandwidth and AI quotas remain",
+    "One browser profile shares a session across tabs; restart resets replay and temporary checkpoint storage"
+  ]
 }

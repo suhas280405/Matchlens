@@ -55,3 +55,24 @@ Automated tests use a grounded test writer for session recap checks; they do not
 claim live model quality. Browser/media regression tests exercise controllers,
 not every physical browser's playback engine. Live checks are recorded separately
 in `browser_session_verification.json` after deployment.
+
+## Deployed verification
+
+Revision `913b5e9` is live at https://matchlens-demo-us.onrender.com.
+Four simultaneous clients had distinct stream IDs and held positions 31, 100,
+238 and 244. Checkpoint lists and deletion ownership stayed isolated. Each
+client advanced one delivery and generated its own missed recap; all four
+Gemini narratives passed validation (6.01–21.15 seconds). Resetting client 1
+left positions 101, 239 and 245 unchanged for the other clients. Reconnecting
+client 2 retained position 101. Analyst data and video byte-range delivery passed.
+
+Browser checks passed: featured entry, checkpoint save, step, AI-assisted missed
+recap, Analyst overview, independent footage, mapped highlight playback and return,
+and checkpoint retention after page reload. The 14 core calculation, narrative,
+controller and media files listed in the JSON report are byte-equivalent to the
+baseline after normalizing line endings.
+
+One earlier test run stopped at an HTTP state-read timeout (45 seconds). The
+complete rerun passed without retries. This is a short functional concurrency
+check, not a claim of sustained-load reliability or guaranteed model latency.
+The existing free-plan cold starts, video bandwidth and AI quota limits remain.
