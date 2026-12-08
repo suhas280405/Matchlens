@@ -36,6 +36,20 @@ The endpoint for the older DuckDB history engine remains compatible.
 - Default local and deployment-flag frontend production builds passed.
 - Targeted lint: no errors; existing App hook/memoization warnings remain.
 
-Live browser verification is performed after deployment: open Analyst before a
-seek, use Over 15, expand the older tools, compare History, step a ball, repeat
-the seek, reset, and confirm the library still has one demo and four previews.
+## Live verification
+
+Render deploy `dep-dcc4se6k1f9s73bjom7g`, application commit `fa5ff5f`, reached
+`live` at https://matchlens-demo-us.onrender.com/.
+
+- Browser: opened Analyst before seeking, used Over 15, and expanded the older
+  tools. Both displays showed 743 comparable chases and 55%, with matching
+  historical examples and explicit historical-outcome labels.
+- Next ball: both displays updated to 693 chases and 56.6% at 14.1 overs.
+  Active matchup also updated from Pandya/Bawa to Sharma/Bumrah.
+- Reset returned to innings one, 0.0 overs, with chase comparisons unavailable.
+  Repeating Over 15 populated the historical references again.
+- Homepage still showed one interactive demo and four static previews.
+- Four concurrent isolated API sessions at 14, 15, 18 and 19 completed overs:
+  snapshots agreed with replay scores; next-ball and save/list/delete checkpoint
+  operations passed. Health returned HTTP 200. No live AI-provider calls were
+  made for these checks; AI behavior is covered by the unchanged backend suite.
