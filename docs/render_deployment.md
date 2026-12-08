@@ -15,7 +15,10 @@ HTTP, WebSocket replay updates and the RCB–MI video share the same origin.
   variables. No deployment-management credentials belong in the application.
 - Frontend API/WebSocket URLs use the current origin; no Vite URL overrides are required.
 - `CHECKPOINT_DB_PATH=/tmp/matchlens/checkpoints.sqlite`: saved checkpoints reset
-  on service restart/redeploy. Replay position is also in memory and shared by viewers.
+  on service restart/redeploy. Replay position is in memory, isolated per browser.
+  The browser sends its anonymous ID on API requests and its WebSocket connection.
+  Tabs in one browser share a session. Idle disconnected sessions expire after two hours.
+  See `browser_session_regression.md` for the preserved feature contract and tests.
 - The free compute plan sleeps when idle. Open the link before a scheduled interview;
   an always-on paid plan can be selected separately when needed.
 

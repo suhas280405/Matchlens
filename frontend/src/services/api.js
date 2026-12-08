@@ -1,4 +1,5 @@
 // Frontend API service for MatchLens
+import { getBrowserSessionId } from './browserSession';
 // URLs are configured via environment variables for both local development and production.
 
 const env = typeof import.meta !== "undefined" && import.meta.env ? import.meta.env : {};
@@ -37,7 +38,9 @@ export class ApiError extends Error {
 async function request(path, options) {
   let res;
   try {
-    res = await fetch(`${API_BASE}${path}`, options);
+    const headers = new Headers(options?.headers);
+    headers.set('X-MatchLens-Session', getBrowserSessionId());
+    res = await fetch(`${API_BASE}${path}`, { ...options, headers });
   } catch {
     throw new ApiError(
       `Cannot reach the MatchLens API at ${apiTarget()}. Is the backend running?`,
@@ -201,7 +204,9 @@ export function createWebSocketConnection(onMessage, onOpen, onClose) {
   const connect = () => {
     if (closedByClient) return;
     try {
-      ws = new WebSocket(WS_BASE);
+      const url = new URL(WS_BASE);
+      url.searchParams.set('session', getBrowserSessionId());
+      ws = new WebSocket(url.toString());
     } catch (err) {
       console.error("WS Connection Init Error:", err);
       scheduleRetry();

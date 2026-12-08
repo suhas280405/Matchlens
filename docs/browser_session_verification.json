@@ -1,0 +1,86 @@
+{
+  "baseline_commit": "26f6c3c",
+  "baseline": {
+    "backend_passed": 74,
+    "frontend_passed": 40,
+    "build": "passed"
+  },
+  "after": {
+    "backend_passed": 79,
+    "frontend_passed": 44,
+    "build": "passed"
+  },
+  "unchanged_core_files": {
+    "backend/app/engine/state_tracker.py": {
+      "unchanged": true,
+      "baseline_sha256": "eb0309198827ae71b5e6b2b07f5be379cf2296d35367745ed463bdd820050f50",
+      "after_sha256": "eb0309198827ae71b5e6b2b07f5be379cf2296d35367745ed463bdd820050f50"
+    },
+    "backend/app/engine/replay_feed.py": {
+      "unchanged": true,
+      "baseline_sha256": "69f2fb52d01a7397f1db0c51000f45a95293d5fd4cdac0a51af07d2d72124ff5",
+      "after_sha256": "69f2fb52d01a7397f1db0c51000f45a95293d5fd4cdac0a51af07d2d72124ff5"
+    },
+    "backend/app/catchup/ai.py": {
+      "unchanged": true,
+      "baseline_sha256": "9f4cc7bcbdaeb94dfe2acf4f56cebc15e1c56da19f9c8c27f6da5edcadc2ad82",
+      "after_sha256": "9f4cc7bcbdaeb94dfe2acf4f56cebc15e1c56da19f9c8c27f6da5edcadc2ad82"
+    },
+    "backend/app/catchup/context.py": {
+      "unchanged": true,
+      "baseline_sha256": "93b7c017fde3b3bf361e142b09995555081c36eae1ead952d32adfd159c2e3e7",
+      "after_sha256": "93b7c017fde3b3bf361e142b09995555081c36eae1ead952d32adfd159c2e3e7"
+    },
+    "backend/app/catchup/events.py": {
+      "unchanged": true,
+      "baseline_sha256": "70d7af51179efbb5e4b2e18b1bec216c1e6d8557eae27f634ae5af71687f928b",
+      "after_sha256": "70d7af51179efbb5e4b2e18b1bec216c1e6d8557eae27f634ae5af71687f928b"
+    },
+    "backend/app/catchup/service.py": {
+      "unchanged": true,
+      "baseline_sha256": "c56e618b052e295775c8c4fffaa62371117154b08db99f2af4171b92f70fffee",
+      "after_sha256": "c56e618b052e295775c8c4fffaa62371117154b08db99f2af4171b92f70fffee"
+    },
+    "backend/app/ai/gemini_service.py": {
+      "unchanged": true,
+      "baseline_sha256": "80c2376fa11f42dc06797d2add50e05546d9a132ff1ced7cc219e5b829ba95bb",
+      "after_sha256": "80c2376fa11f42dc06797d2add50e05546d9a132ff1ced7cc219e5b829ba95bb"
+    },
+    "backend/app/ai/comparison.py": {
+      "unchanged": true,
+      "baseline_sha256": "df59e4632973cf59288681c184a01e6acdc5515b829c69be51a20cae737ddfd8",
+      "after_sha256": "df59e4632973cf59288681c184a01e6acdc5515b829c69be51a20cae737ddfd8"
+    },
+    "frontend/src/components/FeaturedWatch.jsx": {
+      "unchanged": true,
+      "baseline_sha256": "7032f8b21cae8aec93ee589de4e1265893894738c8e667bc505ed440976e8ace",
+      "after_sha256": "7032f8b21cae8aec93ee589de4e1265893894738c8e667bc505ed440976e8ace"
+    },
+    "frontend/src/components/CatchUpCard.jsx": {
+      "unchanged": true,
+      "baseline_sha256": "cb1051f7e19975009188dfbc62ed845e71070d22436ee8717dc36a6ea434dada",
+      "after_sha256": "cb1051f7e19975009188dfbc62ed845e71070d22436ee8717dc36a6ea434dada"
+    },
+    "frontend/src/lib/mediaPlayback.js": {
+      "unchanged": true,
+      "baseline_sha256": "c678707477ff44d8cfc15a56b21a8332873fc70f2752e225734f384b5e0ccf57",
+      "after_sha256": "c678707477ff44d8cfc15a56b21a8332873fc70f2752e225734f384b5e0ccf57"
+    },
+    "frontend/src/lib/highlightSession.js": {
+      "unchanged": true,
+      "baseline_sha256": "e86534b172882905d33f2691444564dbe11becb8358c6540163b6e2a485ef0ac",
+      "after_sha256": "e86534b172882905d33f2691444564dbe11becb8358c6540163b6e2a485ef0ac"
+    },
+    "frontend/src/services/useFeaturedReplay.js": {
+      "unchanged": true,
+      "baseline_sha256": "f0e3c069b92994b0c0810c5c64f9922c77d3ae6e68ab7e7cc81681182b42cb1b",
+      "after_sha256": "f0e3c069b92994b0c0810c5c64f9922c77d3ae6e68ab7e7cc81681182b42cb1b"
+    },
+    "frontend/src/services/useFeaturedAssistance.js": {
+      "unchanged": true,
+      "baseline_sha256": "58163dd05f9f8d60671175456dda50d90d0a42271de4a15bc7b6da55fb9714d6",
+      "after_sha256": "58163dd05f9f8d60671175456dda50d90d0a42271de4a15bc7b6da55fb9714d6"
+    }
+  },
+  "deployment_status": "pending"
+}

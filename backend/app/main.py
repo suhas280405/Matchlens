@@ -21,6 +21,7 @@ from .catchup.checkpoints import CheckpointStore
 from .catchup.events import state_at
 from .catchup.models import CatchUpMode, CheckpointCreate
 from .catchup.service import CatchUpService
+from .sessions import BrowserSessionMiddleware, current_session
 
 app = FastAPI(
     title="MatchLens API",
@@ -31,6 +32,7 @@ app = FastAPI(
 # CORS configuration - allow the Vercel frontend origin
 # In production, this will be overridden by the Render deploy environment
 FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "*")
+app.add_middleware(BrowserSessionMiddleware)
 
 app.add_middleware(
     CORSMiddleware,
@@ -50,6 +52,9 @@ comparison_service = AIComparisonService()
 
 
 def get_feed() -> ReplayMatchFeed:
+    session = current_session.get()
+    if session is not None:
+        return session.feed
     global feed
     if feed is None:
         feed = ReplayMatchFeed(match_id=DEFAULT_MATCH_ID)
@@ -89,10 +94,18 @@ def get_ai() -> GeminiService:
 
 
 def get_catchup() -> CatchUpService:
+    session = current_session.get()
+    if session is not None:
+        return session.catchup
     global catchup_service
     if catchup_service is None:
         catchup_service = CatchUpService(checkpoints=CheckpointStore())
     return catchup_service
+
+
+def get_viewer(viewer: str = Header("demo", alias="X-MatchLens-Viewer")):
+    session = current_session.get()
+    return session.identity if session is not None else viewer
 
 
 @app.on_event("startup")
@@ -137,12 +150,17 @@ async def select_match(match_id: str = Query(...)):
         )
     f = get_feed()
     f.pause()
-    feed = ReplayMatchFeed(match_id=match_id)
+    replacement = ReplayMatchFeed(match_id=match_id)
     # Keep connected viewers attached when replacing the replay feed.
-    feed.connected_clients = f.connected_clients
+    replacement.connected_clients = f.connected_clients
     f.connected_clients = set()
-    state = feed.snapshot()
-    await feed.broadcast({"type": "STATE_RESET", "state": state})
+    session = current_session.get()
+    if session is not None:
+        session.feed = replacement
+    else:
+        feed = replacement
+    state = replacement.snapshot()
+    await replacement.broadcast({"type": "STATE_RESET", "state": state})
     entry = {"over": DEMO_ENTRY_OVER, "innings": 2} if match_id == DEFAULT_MATCH_ID else None
     return {"status": "match_loaded", "match_id": match_id, "state": state, "demo_entry": entry}
 
@@ -287,7 +305,9 @@ async def compare_ai_providers(request: ComparisonRequest):
     if not 0 <= request.from_index < request.to_index <= f.current_index:
         raise HTTPException(400, "Choose a non-empty window within replayed deliveries.")
     try:
-        return await comparison_service.compare(f, request)
+        session = current_session.get()
+        service = session.comparison if session is not None else comparison_service
+        return await service.compare(f, request)
     except ComparisonBusy:
         raise HTTPException(429, "Another AI comparison is running. Try again shortly.")
 
@@ -307,7 +327,7 @@ async def get_adaptive_catch_up(
     from_index: Optional[int] = Query(None, ge=0),
     to_index: Optional[int] = Query(None, ge=0),
     refresh: bool = Query(False),
-    viewer: str = Header("demo", alias="X-MatchLens-Viewer"),
+    viewer: str = Depends(get_viewer),
 ):
     """Manual, cached catch-up card.
 
@@ -359,7 +379,7 @@ def get_turning_point(
 def list_viewing_checkpoints(
     match_id: Optional[str] = Query(None),
     limit: int = Query(20, ge=1, le=100),
-    viewer: str = Header("demo", alias="X-MatchLens-Viewer"),
+    viewer: str = Depends(get_viewer),
 ):
     return get_catchup().checkpoints.list(
         match_id=match_id, viewer_key=viewer, limit=limit
@@ -369,7 +389,7 @@ def list_viewing_checkpoints(
 @app.post("/api/checkpoints", status_code=201)
 def create_viewing_checkpoint(
     payload: CheckpointCreate,
-    viewer: str = Header("demo", alias="X-MatchLens-Viewer"),
+    viewer: str = Depends(get_viewer),
 ):
     f = get_feed()
     match_id = payload.match_id or f.match_id
@@ -403,7 +423,7 @@ def create_viewing_checkpoint(
 @app.delete("/api/checkpoints/{checkpoint_id}")
 def delete_viewing_checkpoint(
     checkpoint_id: str,
-    viewer: str = Header("demo", alias="X-MatchLens-Viewer"),
+    viewer: str = Depends(get_viewer),
 ):
     return {
         "deleted": get_catchup().checkpoints.delete(checkpoint_id, viewer_key=viewer)
