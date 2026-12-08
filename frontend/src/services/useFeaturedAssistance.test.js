@@ -48,6 +48,17 @@ function harness(overrides = {}) {
 }
 const settle = async () => { await Promise.resolve(); await Promise.resolve(); };
 
+test('explicit update regenerates a saved recap instead of reusing backend cache', async () => {
+  const options = [];
+  const h = harness({ fetchCatchUpCard: async (_m, _c, value) => { options.push(value); return card(); } });
+  h.render(); await settle();
+  await h.render().build();
+  await h.render().build();
+  assert.equal(options[0].refresh, false);
+  assert.equal(options[1].refresh, true);
+  h.unmount();
+});
+
 test('save pins the invoked position while replay advances and makes it the next reference', async () => {
   const pending = deferred(); let sent;
   const h = harness({ saveViewingCheckpoint: payload => { sent = payload; return pending.promise; } });

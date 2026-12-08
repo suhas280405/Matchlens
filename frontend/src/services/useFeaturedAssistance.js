@@ -60,7 +60,7 @@ export default function useFeaturedAssistance(state, view, moment) {
     build() {
       const toIndex = state.replay.position;
       return run('content', async signal => {
-        const card = await fetchCatchUpCard(data.mode, data.mode === 'since_last_checked' ? (data.checkpointId || checkpoint?.checkpoint_id) : null, { toIndex, signal });
+        const card = await fetchCatchUpCard(data.mode, data.mode === 'since_last_checked' ? (data.checkpointId || checkpoint?.checkpoint_id) : null, { toIndex, refresh: Boolean(data.card), signal });
         if (card.match_id !== state.match_id || card.window?.to_index > toIndex) throw new Error('Replay changed. Build the catch-up again.');
         return { card };
       });

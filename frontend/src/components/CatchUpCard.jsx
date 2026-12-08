@@ -145,7 +145,7 @@ export default function CatchUpCard({
 
             aria-selected={mode === option.id}
 
-            disabled={isLoading || (option.id === 'since_last_checked' && !latestCheckpoint)}
+            disabled={isLoading}
 
             className={mode === option.id ? 'active' : ''}
 
@@ -177,10 +177,11 @@ export default function CatchUpCard({
         <strong>{mode === 'since_last_checked' && latestCheckpoint ? latestCheckpoint.position : 'Start of the match'}</strong>
         <span>{mode === 'since_last_checked' && latestCheckpoint ? `Innings ${latestCheckpoint.innings} · Only the play after this point` : 'The match story up to your current replay position'}</span>
       </div>}
+      {mode === 'since_last_checked' && !latestCheckpoint && <p className="catchup-help" role="status">Save a checkpoint below when you stop watching. After the replay advances, Catch me up will cover only the play you missed.</p>}
       {!lens && !card && !isLoading && !error && <div className="catchup-idle"><div className="mini-empty">{latestCheckpoint && mode === 'since_last_checked'
         ? `You watched through innings ${latestCheckpoint.innings}, ${latestCheckpoint.position}. Catch up only on what happened after that.`
         : 'Get the full match story so far. Save a checkpoint when you finish watching to personalize your next recap.'}</div></div>}
-      <button className="checkpoint-btn recap" onClick={onRefresh} disabled={isLoading}>
+      <button className="checkpoint-btn recap" onClick={onRefresh} disabled={isLoading || (mode === 'since_last_checked' && !latestCheckpoint)}>
         {isLoading ? <RefreshCw size={16} className={isSavingCheckpoint ? '' : 'spin'} aria-hidden="true" /> : <Sparkles size={16} aria-hidden="true" />}
         <span>{isLoading ? (isSavingCheckpoint ? 'Saving checkpoint…' : 'Building catch-up…') : card ? 'Update catch-up' : lens ? (mode === 'since_last_checked' ? 'Catch me up' : 'Build full recap') : mode === 'since_last_checked' ? 'Catch up on what I missed' : 'Summarize full match so far'}</span>
         {lens && !isLoading && <ArrowRight size={16} aria-hidden="true" />}

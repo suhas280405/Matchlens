@@ -330,7 +330,16 @@ def extract_events(
 
                 over_start.pressure_index = pressure_index(start_state)
 
-        events.extend(_delivery_events(delivery, index, before_state, after_state, over_start))
+        delivery_events = _delivery_events(delivery, index, before_state, after_state, over_start)
+        for event in delivery_events:
+            if event.kind == "wicket_cluster":
+                dismissed = [d.player_dismissed or d.batter
+                             for d in deliveries[from_index:index + 1]
+                             if d.innings == delivery.innings and d.over == delivery.over
+                             and d.is_wicket]
+                event.players = list(dict.fromkeys(event.players + dismissed))
+                event.narrative_hint += " Dismissed batters: " + ", ".join(dismissed) + "."
+        events.extend(delivery_events)
 
 
 
