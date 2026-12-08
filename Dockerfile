@@ -1,9 +1,8 @@
 FROM node:22-bookworm-slim AS frontend
-WORKDIR /app
-COPY package.json package-lock.json ./
-COPY frontend/package.json ./frontend/package.json
+WORKDIR /app/frontend
+COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
-COPY frontend ./frontend
+COPY frontend ./
 RUN npm run build
 
 FROM python:3.12-slim
