@@ -17,6 +17,8 @@ import CompanionPanel from './components/CompanionPanel';
 import MomentInspector from './components/MomentInspector';
 
 import HighlightPlayer from './components/HighlightPlayer';
+import FeaturedWatch from './components/FeaturedWatch';
+import useFeaturedReplay from './services/useFeaturedReplay';
 
 
 
@@ -217,6 +219,30 @@ export default function App() {
   const wasPlayingBeforeInspect = useRef(false);
 
   const catchupRequestRef = useRef(0);
+  const replayContextRef = useRef({ epoch: null, version: 0 });
+
+  const receiveFeaturedState = useCallback((next) => {
+    const epoch = `${next.replay.stream_id}:${next.replay.generation}`;
+    if (replayContextRef.current.epoch !== epoch) {
+      replayContextRef.current = { epoch, version: replayContextRef.current.version + 1 };
+      catchupRequestRef.current += 1;
+      setCatchup(null);
+      setIsCatchupLoading(false);
+      setCatchUpCard(null);
+      setCatchUpError(null);
+      setIsCatchUpLoading(false);
+      setMatchTwin(null);
+      setH2h(null);
+    }
+    replayContextRef.current.control = { stream: next.replay.stream_id, generation: next.replay.generation };
+    setMatchState(next);
+    setIsPlaying(next.replay.is_playing);
+    setSpeed(next.replay.speed);
+    // Rebuild from the authoritative visible window; HTTP/socket duplicates
+    // cannot append the same ball twice, and reconnect needs no missed events.
+    setRecentDeliveries((next.recent_overs || []).flatMap(over => over.deliveries || []).slice(-8));
+  }, []);
+  const featuredReplay = useFeaturedReplay(screen === 'match' && String(matchState?.match_id) === '1529297', receiveFeaturedState);
 
 
 
@@ -422,6 +448,7 @@ export default function App() {
 
     if (!state) return;
 
+    const contextVersion = replayContextRef.current.version;
     try {
 
       const [twinData, h2hData] = await Promise.all([
@@ -436,6 +463,7 @@ export default function App() {
 
       ]);
 
+      if (contextVersion !== replayContextRef.current.version) return;
       setMatchTwin(twinData);
 
       setH2h(h2hData);
@@ -485,6 +513,7 @@ export default function App() {
     async (nextMode, { force = false, checkpointId = null } = {}) => {
 
       const requestedMode = nextMode || 'get_me_up_to_speed';
+      const contextVersion = replayContextRef.current.version;
 
       setIsCatchUpLoading(true);
 
@@ -496,17 +525,17 @@ export default function App() {
 
         const card = await fetchCatchUpCard(requestedMode, checkpointId, { refresh: force });
 
-        setCatchUpCard(card);
+        if (contextVersion === replayContextRef.current.version) setCatchUpCard(card);
 
       } catch (err) {
 
         console.error('Failed to build the catch-up card:', err);
 
-        setCatchUpError(err?.message || 'Could not build the catch-up card.');
+        if (contextVersion === replayContextRef.current.version) setCatchUpError(err?.message || 'Could not build the catch-up card.');
 
       } finally {
 
-        setIsCatchUpLoading(false);
+        if (contextVersion === replayContextRef.current.version) setIsCatchUpLoading(false);
 
       }
 
@@ -610,7 +639,7 @@ export default function App() {
 
   useEffect(() => {
 
-    if (screen !== 'match') return undefined;
+    if (screen !== 'match' || String(matchState?.match_id) === '1529297') return undefined;
 
 
 
@@ -656,7 +685,7 @@ export default function App() {
 
     };
 
-  }, [screen]);
+  }, [screen, matchState?.match_id]);
 
 
 
@@ -1081,6 +1110,10 @@ export default function App() {
   // inspector and detach the socket before the library is shown.
 
   const handleBackToLibrary = useCallback(() => {
+    const control = replayContextRef.current.control;
+    delete replayContextRef.current.control;
+    replayContextRef.current.version += 1;
+    catchupRequestRef.current += 1;
 
     setIsPlaying(false);
 
@@ -1110,7 +1143,10 @@ export default function App() {
 
     setScreen('library');
 
-    simulationPause().catch(() => {});
+    simulationPause(control ? { headers: {
+      'X-MatchLens-Stream': control.stream,
+      'X-MatchLens-Generation': String(control.generation),
+    } } : undefined).catch(() => {});
 
   }, []);
 
@@ -1230,7 +1266,16 @@ export default function App() {
 
   return (
 
-    <div className="broadcast-shell">
+    String(matchState?.match_id) === '1529297' ? <>
+      <FeaturedWatch key={matchState.match_id} state={matchState} onBack={handleBackToLibrary}
+        isPlaying={isPlaying} speed={speed} onPlay={featuredReplay.play} onPause={featuredReplay.pause}
+        onStep={featuredReplay.step} onJump={featuredReplay.jump} onSpeedChange={featuredReplay.setSpeed} onReset={featuredReplay.reset}
+        catchUp={catchUpPanel} matchTwin={matchTwin} h2h={h2h} onAnalysis={() => setViewMode('analyst')}
+        catchup={catchup} isCatchupLoading={isCatchupLoading} onRefreshCatchup={loadCatchup}
+        recentDeliveries={recentDeliveries} clipOpen={Boolean(highlightClip)}
+        connectionError={connectionError} isConnecting={isConnecting} onRetry={handleRetryConnection}
+        replayStatus={featuredReplay} />
+    </> : <div className="broadcast-shell">
 
       <BroadcastBar state={matchState} match={activeMatch} onBack={handleBackToLibrary} />
 

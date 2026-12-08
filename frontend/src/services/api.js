@@ -59,8 +59,8 @@ async function request(path, options) {
   return res.json();
 }
 
-export async function fetchCurrentState() {
-  return request("/api/matches/current/state");
+export async function fetchCurrentState(options) {
+  return request("/api/matches/current/state", options);
 }
 
 export async function fetchCatchUpSummary(mode = "normal") {
@@ -75,10 +75,21 @@ export async function fetchAnalystCache(signal) {
   return request('/api/matches/current/analyst-cache', { signal });
 }
 
-export async function fetchHeadToHead(batter, bowler) {
+export function fetchAIComparisonStatus(signal) {
+  return request('/api/ai/comparison-status', { signal });
+}
+
+export function compareAIProviders(window, signal) {
+  return request('/api/matches/current/ai-comparison', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(window), signal,
+  });
+}
+
+export async function fetchHeadToHead(batter, bowler, options) {
   if (!batter || !bowler) return null;
   return request(
-    `/api/matches/current/head-to-head?batter=${encodeURIComponent(batter)}&bowler=${encodeURIComponent(bowler)}`
+    `/api/matches/current/head-to-head?batter=${encodeURIComponent(batter)}&bowler=${encodeURIComponent(bowler)}`, options
   );
 }
 
@@ -90,36 +101,36 @@ export async function fetchMatchLibrary() {
   return request("/api/library");
 }
 
-export async function fetchDeliveries() {
-  return request("/api/matches/current/deliveries");
+export async function fetchDeliveries(options) {
+  return request("/api/matches/current/deliveries", options);
 }
 
 export async function selectMatch(matchId) {
   return request(`/api/simulation/select-match?match_id=${encodeURIComponent(matchId)}`, { method: "POST" });
 }
 
-export async function simulationPlay() {
-  return request("/api/simulation/play", { method: "POST" });
+export async function simulationPlay(options) {
+  return request("/api/simulation/play", { ...options, method: "POST" });
 }
 
-export async function simulationPause() {
-  return request("/api/simulation/pause", { method: "POST" });
+export async function simulationPause(options) {
+  return request("/api/simulation/pause", { ...options, method: "POST" });
 }
 
-export async function simulationStep() {
-  return request("/api/simulation/step", { method: "POST" });
+export async function simulationStep({ pauseBeforeStep = false, ...options } = {}) {
+  return request(`/api/simulation/step${pauseBeforeStep ? '?pause=true' : ''}`, { ...options, method: "POST" });
 }
 
-export async function simulationJump(over, innings = 2) {
-  return request(`/api/simulation/jump?over=${over}&innings=${innings}`, { method: "POST" });
+export async function simulationJump(over, innings = 2, options) {
+  return request(`/api/simulation/jump?over=${over}&innings=${innings}`, { ...options, method: "POST" });
 }
 
-export async function simulationSetSpeed(multiplier) {
-  return request(`/api/simulation/speed?multiplier=${multiplier}`, { method: "POST" });
+export async function simulationSetSpeed(multiplier, options) {
+  return request(`/api/simulation/speed?multiplier=${multiplier}`, { ...options, method: "POST" });
 }
 
-export async function simulationReset() {
-  return request("/api/simulation/reset", { method: "POST" });
+export async function simulationReset(options) {
+  return request("/api/simulation/reset", { ...options, method: "POST" });
 }
 
 // ---------------------------------------------------------------- catch-up
@@ -130,27 +141,28 @@ export async function simulationReset() {
 export async function fetchCatchUpCard(
   mode = "get_me_up_to_speed",
   checkpointId = null,
-  { fromIndex = null, toIndex = null, refresh = false } = {}
+  { fromIndex = null, toIndex = null, refresh = false, signal } = {}
 ) {
   const params = new URLSearchParams({ mode });
   if (checkpointId) params.set("checkpoint_id", checkpointId);
   if (fromIndex != null) params.set("from_index", String(fromIndex));
   if (toIndex != null) params.set("to_index", String(toIndex));
   if (refresh) params.set("refresh", "true");
-  return request(`/api/matches/current/catch-up?${params.toString()}`);
+  return request(`/api/matches/current/catch-up?${params.toString()}`, { signal });
 }
 
-export async function fetchCheckpoints(matchId = null, limit = 20) {
+export async function fetchCheckpoints(matchId = null, limit = 20, options) {
   const params = new URLSearchParams({ limit: String(limit) });
   if (matchId) params.set("match_id", matchId);
-  return request(`/api/checkpoints?${params.toString()}`);
+  return request(`/api/checkpoints?${params.toString()}`, options);
 }
 
-export async function saveViewingCheckpoint({ label = "", deliveryIndex = null } = {}) {
+export async function saveViewingCheckpoint({ label = "", deliveryIndex = null, matchId = null } = {}, options = {}) {
   return request("/api/checkpoints", {
     method: "POST",
+    ...options,
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ label, delivery_index: deliveryIndex }),
+    body: JSON.stringify({ label, delivery_index: deliveryIndex, ...(matchId ? { match_id: matchId } : {}) }),
   });
 }
 
@@ -158,9 +170,10 @@ export async function seekToDelivery(deliveryIndex) {
   return request(`/api/simulation/seek?delivery_index=${deliveryIndex}`, { method: "POST" });
 }
 
-export async function explainMoment(delivery) {
+export async function explainMoment(delivery, options = {}) {
   return request("/api/matches/current/moment-explainer", {
     method: "POST",
+    ...options,
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(delivery),
   });

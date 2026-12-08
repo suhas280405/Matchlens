@@ -1,6 +1,7 @@
-from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Query, HTTPException, Header
+from fastapi import FastAPI, WebSocket, WebSocketDisconnect, Query, HTTPException, Header, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from typing import Optional, Dict, Any
 
 import os
@@ -13,6 +14,7 @@ from .engine.models import DeliveryEvent, MatchTwinResult
 from .data.db import DuckDBService
 from .data.demo_cache import analyst_context
 from .ai.gemini_service import GeminiService
+from .ai.comparison import AIComparisonService, ComparisonRequest, ComparisonBusy, comparison_status
 from .library import build_library, is_replay_available
 
 from .catchup.checkpoints import CheckpointStore
@@ -44,6 +46,7 @@ similarity_engine: Optional[MatchTwinEngine] = None
 db_service: Optional[DuckDBService] = None
 ai_service: Optional[GeminiService] = None
 catchup_service: Optional[CatchUpService] = None
+comparison_service = AIComparisonService()
 
 
 def get_feed() -> ReplayMatchFeed:
@@ -58,6 +61,17 @@ def get_db() -> DuckDBService:
     if db_service is None:
         db_service = DuckDBService()
     return db_service
+
+
+async def get_control_feed(
+    stream_id: Optional[str] = Header(None, alias="X-MatchLens-Stream"),
+    generation: Optional[int] = Header(None, alias="X-MatchLens-Generation"),
+) -> ReplayMatchFeed:
+    f = get_feed()
+    if ((stream_id is not None and stream_id != f.stream_id)
+            or (generation is not None and generation != f.generation)):
+        raise HTTPException(status_code=409, detail="Replay changed; refresh before controlling it.")
+    return f
 
 
 def get_similarity() -> MatchTwinEngine:
@@ -127,70 +141,75 @@ async def select_match(match_id: str = Query(...)):
     # Keep connected viewers attached when replacing the replay feed.
     feed.connected_clients = f.connected_clients
     f.connected_clients = set()
-    await feed.broadcast({"type": "STATE_RESET", "state": feed.get_current_state().model_dump()})
+    state = feed.snapshot()
+    await feed.broadcast({"type": "STATE_RESET", "state": state})
     entry = {"over": DEMO_ENTRY_OVER, "innings": 2} if match_id == DEFAULT_MATCH_ID else None
-    return {"status": "match_loaded", "match_id": match_id, "state": feed.get_current_state(), "demo_entry": entry}
+    return {"status": "match_loaded", "match_id": match_id, "state": state, "demo_entry": entry}
 
 
 @app.post("/api/simulation/play")
-async def play_simulation():
-    f = get_feed()
+async def play_simulation(f: ReplayMatchFeed = Depends(get_control_feed)):
     f.play()
-    return {"status": "playing", "speed": f.speed_multiplier}
+    state = f.snapshot()
+    await f.broadcast({"type": "PLAYBACK_UPDATE", "state": state})
+    return {"status": "playing" if state["replay"]["is_playing"] else "paused", "speed": f.speed_multiplier, "state": state}
 
 
 @app.post("/api/simulation/pause")
-async def pause_simulation():
-    f = get_feed()
+async def pause_simulation(f: ReplayMatchFeed = Depends(get_control_feed)):
     f.pause()
-    return {"status": "paused"}
+    state = f.snapshot()
+    await f.broadcast({"type": "PLAYBACK_UPDATE", "state": state})
+    return {"status": "paused", "state": state}
 
 
 @app.post("/api/simulation/step")
-async def step_simulation():
-    f = get_feed()
+async def step_simulation(pause: bool = Query(False), f: ReplayMatchFeed = Depends(get_control_feed)):
+    if pause:
+        f.pause()
     delivery = f.step_next()
-    state = f.get_current_state()
+    state = f.snapshot()
     if delivery:
         payload = {
             "type": "BALL_UPDATE",
             "delivery": delivery.model_dump(),
-            "state": state.model_dump(),
+            "state": state,
         }
         await f.broadcast(payload)
+    else:
+        await f.broadcast({"type": "PLAYBACK_UPDATE", "state": state})
     return {"delivery": delivery, "state": state}
 
 
 @app.post("/api/simulation/jump")
-async def jump_to_over(over: int = Query(...), innings: int = Query(2)):
-    f = get_feed()
+async def jump_to_over(over: int = Query(...), innings: int = Query(2), f: ReplayMatchFeed = Depends(get_control_feed)):
     f.pause()
     f.jump_to_over(target_over=over, target_innings=innings)
-    state = f.get_current_state()
-    await f.broadcast({"type": "STATE_RESET", "state": state.model_dump()})
+    state = f.snapshot()
+    await f.broadcast({"type": "STATE_RESET", "state": state})
     return {"status": "jumped", "over": over, "innings": innings, "state": state}
 
 
 @app.post("/api/simulation/speed")
-def set_simulation_speed(multiplier: float = Query(...)):
-    f = get_feed()
+async def set_simulation_speed(multiplier: float = Query(...), f: ReplayMatchFeed = Depends(get_control_feed)):
     f.set_speed(multiplier)
-    return {"status": "speed_updated", "multiplier": f.speed_multiplier}
+    state = f.snapshot()
+    await f.broadcast({"type": "PLAYBACK_UPDATE", "state": state})
+    return {"status": "speed_updated", "multiplier": f.speed_multiplier, "state": state}
 
 
 @app.post("/api/simulation/reset")
-async def reset_simulation():
-    f = get_feed()
+async def reset_simulation(f: ReplayMatchFeed = Depends(get_control_feed)):
     f.pause()
     f.reset()
-    state = f.get_current_state()
-    await f.broadcast({"type": "STATE_RESET", "state": state.model_dump()})
+    state = f.snapshot()
+    await f.broadcast({"type": "STATE_RESET", "state": state})
     return {"status": "reset", "state": state}
 
 
 @app.get("/api/matches/current/state")
-def get_current_match_state():
-    return get_feed().get_current_state()
+async def get_current_match_state():
+    return get_feed().snapshot()
 
 
 @app.get("/api/matches/current/catchup")
@@ -252,6 +271,25 @@ async def explain_specific_moment(delivery: DeliveryEvent):
 @app.get("/api/matches/current/deliveries")
 def get_all_match_deliveries():
     return get_feed().deliveries
+
+
+@app.get("/api/ai/comparison-status")
+def get_comparison_status():
+    return comparison_status()
+
+
+@app.post("/api/matches/current/ai-comparison")
+async def compare_ai_providers(request: ComparisonRequest):
+    f = get_feed()
+    if (request.match_id != f.match_id or request.stream_id != f.stream_id
+            or request.generation != f.generation):
+        raise HTTPException(409, "Replay changed. Refresh before comparing.")
+    if not 0 <= request.from_index < request.to_index <= f.current_index:
+        raise HTTPException(400, "Choose a non-empty window within replayed deliveries.")
+    try:
+        return await comparison_service.compare(f, request)
+    except ComparisonBusy:
+        raise HTTPException(429, "Another AI comparison is running. Try again shortly.")
 
 
 # ---------------------------------------------------------------------------
@@ -373,15 +411,14 @@ def delete_viewing_checkpoint(
 
 
 @app.post("/api/simulation/seek")
-async def seek_to_delivery(delivery_index: int = Query(..., ge=0)):
+async def seek_to_delivery(delivery_index: int = Query(..., ge=0), f: ReplayMatchFeed = Depends(get_control_feed)):
     """Delivery-level navigation used by the Turning Point Explorer."""
-    f = get_feed()
     index = max(0, min(delivery_index, len(f.deliveries)))
     f.pause()
     f.jump_to_delivery(index)
-    state = f.get_current_state()
+    state = f.snapshot()
     await f.broadcast(
-        {"type": "STATE_RESET", "state": state.model_dump(), "delivery_index": index}
+        {"type": "STATE_RESET", "state": state, "delivery_index": index}
     )
     return {"status": "seeked", "delivery_index": index, "state": state}
 
@@ -405,3 +442,9 @@ def get_flagship_highlights():
     if not HIGHLIGHTS_VIDEO_PATH.is_file():
         raise HTTPException(status_code=404, detail="Local highlights file is unavailable")
     return FileResponse(HIGHLIGHTS_VIDEO_PATH, media_type="video/mp4")
+
+
+# Optional single-service deployment: API and WebSocket routes take precedence.
+if os.getenv("SERVE_FRONTEND", "false").lower() == "true":
+    frontend_dist = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+    app.mount("/", StaticFiles(directory=frontend_dist, html=True), name="frontend")

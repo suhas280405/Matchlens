@@ -229,4 +229,6 @@ function LegacyAnalystFeed({ state, matchTwin, h2h }) {
       </Accordion>
     </>
   );
-}export default function AnalystFeed(props) {  return <CachedAnalyst state={props.state}><LegacyAnalystFeed {...props} /></CachedAnalyst>;}
+}export default function AnalystFeed(props) {
+  return <CachedAnalyst state={props.state} active={props.active}><LegacyAnalystFeed {...props} /></CachedAnalyst>;
+}

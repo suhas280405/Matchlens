@@ -1,5 +1,6 @@
 import asyncio
 import json
+from uuid import uuid4
 from pathlib import Path
 from typing import List, Dict, Optional, Set
 from fastapi import WebSocket
@@ -11,6 +12,9 @@ from ..config import RAW_MATCHES_DIR, SAMPLE_MATCHES_DIR, DEFAULT_MATCH_ID
 
 class ReplayMatchFeed:
     def __init__(self, match_id: str = DEFAULT_MATCH_ID):
+        self.stream_id = uuid4().hex
+        self.generation = 0
+        self.revision = 0
         self.match_id = match_id
         self.deliveries: List[DeliveryEvent] = []
         self.match_info: Dict = {}
@@ -154,6 +158,9 @@ class ReplayMatchFeed:
         self.reset()
 
     def reset(self):
+        self.pause()
+        self.generation += 1
+        self.revision += 1
         self.current_index = 0
         self.is_playing = False
         self.tracker = MatchStateTracker(self.match_info)
@@ -169,6 +176,7 @@ class ReplayMatchFeed:
         if self.current_index >= len(self.deliveries):
             self.is_playing = False
             self.tracker.finalize(self.match_info.get("outcome") or {})
+        self.revision += 1
         return delivery
 
     def jump_to_over(self, target_over: int, target_innings: int = 2):
@@ -197,13 +205,25 @@ class ReplayMatchFeed:
 
     def set_speed(self, multiplier: float):
         self.speed_multiplier = max(0.2, min(10.0, multiplier))
+        self.revision += 1
+
+    def snapshot(self) -> dict:
+        """Transport metadata is additive; deterministic MatchState stays unchanged."""
+        return {**self.get_current_state().model_dump(), "replay": {
+            "stream_id": self.stream_id,
+            "generation": self.generation,
+            "revision": self.revision,
+            "position": self.current_index,
+            "total_deliveries": len(self.deliveries),
+            "is_playing": self.is_playing,
+            "speed": self.speed_multiplier,
+        }}
 
     async def register_client(self, websocket: WebSocket):
         await websocket.accept()
         self.connected_clients.add(websocket)
         # Send current state immediately on connect
-        state = self.get_current_state()
-        await websocket.send_json({"type": "INIT_STATE", "data": state.model_dump()})
+        await websocket.send_json({"type": "INIT_STATE", "data": self.snapshot()})
 
     def unregister_client(self, websocket: WebSocket):
         self.connected_clients.discard(websocket)
@@ -224,11 +244,10 @@ class ReplayMatchFeed:
         while self.is_playing and self.current_index < len(self.deliveries):
             delivery = self.step_next()
             if delivery:
-                state = self.get_current_state()
                 payload = {
                     "type": "BALL_UPDATE",
                     "delivery": delivery.model_dump(),
-                    "state": state.model_dump(),
+                    "state": self.snapshot(),
                 }
                 await self.broadcast(payload)
             delay = self.base_delay_seconds / self.speed_multiplier
@@ -236,11 +255,14 @@ class ReplayMatchFeed:
         self.is_playing = False
 
     def play(self):
-        if not self.is_playing:
+        if not self.is_playing and self.current_index < len(self.deliveries):
             self.is_playing = True
+            self.revision += 1
             self.playback_task = asyncio.create_task(self._playback_loop())
 
     def pause(self):
+        if self.is_playing:
+            self.revision += 1
         self.is_playing = False
         if self.playback_task and not self.playback_task.done():
             self.playback_task.cancel()

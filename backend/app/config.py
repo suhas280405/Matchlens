@@ -33,6 +33,11 @@ CATCHUP_GEMINI_FALLBACK_MODEL = os.getenv(
 # Bounded generation latency so a slow model can never stall the live card.
 CATCHUP_GEMINI_TIMEOUT_SECONDS = float(os.getenv("CATCHUP_GEMINI_TIMEOUT_SECONDS", "25"))
 
+# Opt-in comparison only. These never select the production catch-up provider.
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
+COMPARISON_GROQ_MODEL = os.getenv("COMPARISON_GROQ_MODEL", "openai/gpt-oss-120b")
+COMPARISON_TIMEOUT_SECONDS = 30
+
 # Manually saved viewing checkpoints (SQLite, standard library only).
 CHECKPOINT_DB_PATH = Path(
     os.getenv("CHECKPOINT_DB_PATH", str(DATA_DIR / "checkpoints.sqlite"))
@@ -40,6 +45,7 @@ CHECKPOINT_DB_PATH = Path(
 
 # Flagship demo; replay rules remain driven by each match's metadata.
 DEFAULT_MATCH_ID = os.getenv("DEFAULT_MATCH_ID", "1529297")
+DEMO_MATCH_ONLY = os.getenv("DEMO_MATCH_ONLY", "false").lower() == "true"
 DEMO_ENTRY_OVER = int(os.getenv("DEMO_ENTRY_OVER", "18"))
 
 # Optional local highlights, played only through mapped key moments.

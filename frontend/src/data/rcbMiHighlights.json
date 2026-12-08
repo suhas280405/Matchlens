@@ -1,6 +1,6 @@
 {
   "match_id": "1529297",
-  "basis": "Timestamped user-provided transcript; visual timing not verified",
+  "basis": "User-provided transcript and explicit video timestamps; clip ends are bounded context windows, not frame-accurate delivery alignment",
   "clips": [
     {
       "delivery_index": 5,
@@ -34,6 +34,39 @@
       "start": 131,
       "end": 154,
       "title": "Suryakumar dismissed \u2014 consecutive wickets"
+    },
+    {
+      "delivery_index": 23,
+      "innings": 1,
+      "over": 3,
+      "ball": 5,
+      "batter": "Naman Dhir",
+      "bowler": "JR Hazlewood",
+      "start": 159,
+      "end": 166,
+      "title": "Naman Dhir hits Hazlewood for four"
+    },
+    {
+      "delivery_index": 29,
+      "innings": 1,
+      "over": 4,
+      "ball": 5,
+      "batter": "Naman Dhir",
+      "bowler": "B Kumar",
+      "start": 167,
+      "end": 175,
+      "title": "Naman Dhir hits Bhuvneshwar Kumar for four"
+    },
+    {
+      "delivery_index": 31,
+      "innings": 1,
+      "over": 5,
+      "ball": 1,
+      "batter": "Tilak Varma",
+      "bowler": "Rasikh Salam",
+      "start": 176,
+      "end": 184,
+      "title": "Tilak Varma hits Rasikh Salam for four"
     },
     {
       "delivery_index": 76,

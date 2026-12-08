@@ -89,3 +89,59 @@
 
 .tactic-reading { padding-left: 18px; color: #bac8da; }
 .tactic-reading li { padding: 5px 0; }
+
+/* Analyst dashboard: keep exploration separate from replay controls. */
+.cached-analyst [hidden] { display: none !important; }
+.cache-frame > .cache-pending { position: relative; margin-bottom: 12px; border: 1px solid #3a4960; border-radius: 10px; }
+.analyst-dashboard-head { padding: 16px; border: 1px solid var(--line, #334155); border-radius: 14px; background: linear-gradient(125deg, #8cbcff13, transparent); }
+.analyst-eyebrow { display: block; color: var(--accent, #8cbcff); font-size: 11px; font-weight: 650; letter-spacing: .08em; }
+.analyst-dashboard-head > div { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-top: 8px; }
+.analyst-dashboard-head strong { font-size: 26px; letter-spacing: -.8px; font-variant-numeric: tabular-nums; }
+.analyst-dashboard-head p { margin: 5px 0; font-size: 15px; }
+.analyst-dashboard-head :is(small, div > span) { color: var(--muted, #b5bac6); font-size: 12px; }
+.analyst-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 16px 0; }
+.analyst-nav button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-height: 58px; padding: 8px 3px; font-size: 12px; background: var(--surface, #191b20); color: var(--muted, #b5bac6); border: 1px solid var(--line, #334155); border-radius: 9px; cursor: pointer; transition: background .16s, border-color .16s, transform .12s; }
+.analyst-nav button:hover { background: #8cbcff12; border-color: #8cbcff66; }
+.analyst-nav button[aria-pressed=true] { background: #8cbcff1a; border-color: #8cbcff88; color: var(--accent, #8cbcff); box-shadow: inset 0 0 0 1px #8cbcff20; }
+.analyst-nav button:active { transform: translateY(1px); }
+.analyst-panel-title { font-size: 18px; margin: 20px 0 14px; letter-spacing: -.3px; }
+.analyst-kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.analyst-kpis > div { padding: 14px; border: 1px solid var(--line, #334155); border-radius: 12px; background: var(--surface, #191b20); }
+.analyst-kpis span { display: block; font-size: 12px; color: var(--muted, #b5bac6); }
+.analyst-kpis strong { display: block; font-size: 26px; font-variant-numeric: tabular-nums; margin-top: 4px; }
+.analyst-callout { padding: 14px; border: 1px solid #8cbcff35; border-radius: 12px; background: #8cbcff09; margin: 12px 0; }
+.analyst-callout h3 { margin: 6px 0; font-size: 21px; letter-spacing: -.4px; }
+.analyst-callout p { margin: 6px 0; line-height: 1.65; }
+.analyst-callout small { color: var(--muted, #b5bac6); font-size: 12px; }
+.analyst-overview-cards { display: grid; gap: 9px; margin: 16px 0; }
+.analyst-overview-cards button { display: flex; justify-content: space-between; gap: 16px; align-items: center; text-align: left; min-height: 76px; padding: 14px; border: 1px solid var(--line, #334155); border-radius: 12px; background: var(--surface, #191b20); cursor: pointer; transition: background .16s, border-color .16s; }
+.analyst-overview-cards button:hover { border-color: #8cbcff66; background: #8cbcff0c; }
+.analyst-overview-cards strong { font-size: 14px; display: block; }
+.analyst-overview-cards small { font-size: 12px; color: var(--muted, #b5bac6); display: block; line-height: 1.65; margin-top: 5px; }
+.analyst-overview-cards svg { color: var(--accent, #8cbcff); flex-shrink: 0; }
+.analyst-matchup { padding: 14px; margin: 10px 0; border: 1px solid var(--line, #334155); border-radius: 12px; }
+.analyst-scenario-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ai-provider-status { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
+.ai-provider-status > div, .ai-provider-result { padding: 14px; border: 1px solid var(--line, #334155); border-radius: 12px; background: var(--surface, #191b20); min-width: 0; }
+.ai-provider-status :is(strong,span,small), .ai-provider-result > small { display: block; overflow-wrap: anywhere; }
+.ai-provider-status :is(span,small), .ai-provider-result > small { font-size: 12px; color: var(--muted, #b5bac6); margin-top: 5px; }
+.ai-compare-run { min-height: 48px; width: 100%; padding: 12px; border: 1px solid #8cbcff66; border-radius: 10px; background: #8cbcff20; color: var(--accent, #8cbcff); font-weight: 650; }
+.ai-compare-run:hover:not(:disabled) { background: #8cbcff30; }
+.ai-provider-result { margin: 14px 0; line-height: 1.75; }
+.ai-provider-result header { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.ai-provider-result header h3 { margin: 0; font-size: 18px; }
+.ai-provider-result header span { color: var(--accent, #8cbcff); font-variant-numeric: tabular-nums; }
+.ai-validation { padding: 7px 10px; border-radius: 6px; background: #ffffff09; font-size: 12px; }
+.ai-validation-accepted { background: #8cbcff14; color: var(--accent, #8cbcff); }
+.ai-evidence { margin: 12px 0; padding: 10px 0; border-top: 1px solid var(--line, #334155); }
+.ai-evidence small { overflow-wrap: anywhere; }
+.ml-watch .cached-analyst { font-size: 14px; }
+.ml-watch .cached-analyst :is(.tactic-equation,.player-identity,.cache-twin) { background: #8cbcff09; border-color: var(--accent); border-radius: 8px; }
+.ml-watch .cached-analyst .tactic-reading { color: var(--muted); line-height: 1.75; }
+.ml-watch .cached-analyst :is(h3,h4) { text-wrap: balance; }
+.ml-watch .cached-analyst :is(.cache-stats > div) { background: #ffffff04; border: 1px solid var(--line); border-radius: 9px; padding: 10px; }
+.ml-watch .cached-analyst :is(.cache-stats dt,.player-phases caption,.cache-secondary > summary) { color: var(--muted); }
+.ml-watch .cached-analyst .player-phases { table-layout: fixed; overflow-wrap: anywhere; }
+@media (min-width: 1101px) { .mlw-open.mlw-analyst .mlw-grid { grid-template-columns: minmax(0,1fr) 480px; } }
+@media (min-width: 851px) and (max-width: 1100px) { .mlw-open.mlw-analyst .mlw-grid { grid-template-columns: minmax(0,1fr) 400px; } }
+@media (prefers-reduced-motion: reduce) { .analyst-nav button, .analyst-overview-cards button { transition: none; transform: none; } }

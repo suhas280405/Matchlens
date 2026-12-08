@@ -15,7 +15,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
-from .config import RAW_MATCHES_DIR, SAMPLE_MATCHES_DIR, DEFAULT_MATCH_ID
+from .config import RAW_MATCHES_DIR, SAMPLE_MATCHES_DIR, DEFAULT_MATCH_ID, DEMO_MATCH_ONLY
 
 FEATURED_MATCH_ID = DEFAULT_MATCH_ID
 FEATURED_SEASON = "2026"
@@ -28,6 +28,8 @@ KNOCKOUT_WINDOW_PER_SEASON = 3
 
 def replay_path(match_id: str) -> Optional[Path]:
     """Return the replay file for a match, if one is bundled."""
+    if DEMO_MATCH_ONLY and str(match_id) != DEFAULT_MATCH_ID:
+        return None
     for candidate in (
         SAMPLE_MATCHES_DIR / f"{match_id}.json",
         RAW_MATCHES_DIR / f"{match_id}.json",
