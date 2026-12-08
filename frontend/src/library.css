@@ -7,7 +7,7 @@
 
 .match-availability { display: inline-flex; align-items: center; width: fit-content; margin-bottom: 10px; padding: 5px 9px; border: 1px solid var(--border-color); border-radius: 6px; color: var(--text-muted); font-size: 12px; font-weight: 600; }
 .match-availability.interactive { color: var(--accent); border-color: var(--accent); }
-.match-preview-dialog { width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; padding: clamp(22px, 5vw, 36px); border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card, #171c25); color: var(--text-main, #f1f5f9); box-shadow: 0 24px 80px #0008; }
+.match-preview-dialog { margin: auto; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 40px); overflow-y: auto; padding: clamp(22px, 5vw, 36px); border: 1px solid var(--border-color); border-radius: 20px; background: var(--bg-card, #171c25); color: var(--text-main, #f1f5f9); box-shadow: 0 24px 80px #0008; }
 .match-preview-dialog::backdrop { background: #05080ed9; }
 .preview-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .preview-heading button { display: grid; place-items: center; min-width: 44px; min-height: 44px; background: transparent; border: 1px solid var(--border-color); color: inherit; border-radius: 10px; cursor: pointer; }
