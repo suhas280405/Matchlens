@@ -441,6 +441,29 @@ class CatchUpAIService:
                 raw = await asyncio.to_thread(self._generate, context)
                 narrative = self._parse(raw)
                 validation = validate_narrative(narrative, context)
+                if not validation.passed:
+                    # A bad event explanation must not discard an otherwise
+                    # grounded AI recap. Replace only explanations explicitly
+                    # rejected by the event checks, then validate everything
+                    # again. Unknown IDs and invalid summary facts still fail.
+                    by_id = {event.event_id: event for event in context.events}
+                    repaired = []
+                    for moment in narrative.key_moments:
+                        event = by_id.get(moment.event_id)
+                        rejected = any(
+                            issue.startswith((
+                                f"number outside event {moment.event_id}: ",
+                                f"wrong player attribution for {moment.event_id}: ",
+                            )) or issue == f"empty explanation for {moment.event_id}"
+                            for issue in validation.issues
+                        )
+                        if event is not None and rejected:
+                            repaired.append(KeyMoment(event_id=event.event_id,
+                                why_it_mattered=event.narrative_hint))
+                        else:
+                            repaired.append(moment)
+                    narrative = narrative.model_copy(update={"key_moments": repaired})
+                    validation = validate_narrative(narrative, context)
                 validation.source = "gemini"
                 if validation.passed:
                     return narrative, validation

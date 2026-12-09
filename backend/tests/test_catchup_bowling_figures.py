@@ -7,6 +7,7 @@ from backend.app.catchup.ai import CatchUpAIService, fallback_narrative, validat
 from backend.app.catchup.checkpoints import CheckpointStore
 from backend.app.catchup.context import build_context
 from backend.app.catchup.service import CatchUpService
+from backend.app.catchup.models import KeyMoment
 from backend.app.engine.replay_feed import ReplayMatchFeed
 
 
@@ -66,3 +67,22 @@ def test_valid_ai_card_is_accepted_and_cached_without_moving_replay(early_match,
     assert cached.generated_at == first.generated_at
     assert len(calls) == 1
     assert feed.get_current_state().model_dump() == before
+
+
+@pytest.mark.parametrize('invalid_summary', [False, True])
+def test_invalid_event_explanation_is_replaced_but_summary_still_validated(early_match, monkeypatch, invalid_summary):
+    _, context = early_match
+    narrative = fallback_narrative(context)
+    cluster = next(e for e in context.events if e.kind == 'wicket_cluster')
+    narrative.summary = ('Mumbai Indians reached 999999/3 during the powerplay.' if invalid_summary
+                         else 'B Kumar has taken 3 wickets for 10 runs in the powerplay.')
+    narrative.key_moments = [KeyMoment(event_id=cluster.event_id,
+        why_it_mattered='B Kumar has taken 3 wickets for 10 runs in the powerplay.')]
+    ai = CatchUpAIService(api_key='test-only-no-network')
+    monkeypatch.setattr(ai, '_generate', lambda _: narrative.model_dump_json())
+    result, validation = asyncio.run(ai.synthesize(context))
+    assert validation.source == ('fallback' if invalid_summary else 'gemini')
+    if not invalid_summary:
+        assert result.summary == narrative.summary
+        assert result.key_moments[0].why_it_mattered == cluster.narrative_hint
+        assert validation.passed
