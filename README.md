@@ -1,109 +1,139 @@
-# MatchLens: AI-Powered Context Companion for Live IPL Viewing
+# MatchLens: AI Cricket Context Companion
 
-**MatchLens** is a second-screen companion that runs alongside a live cricket broadcast. A simulated ball-by-ball replay drives a video stage and a compact intelligence rail, so the viewer gets context without leaving the match.
+MatchLens pairs a recorded ball-by-ball cricket replay with AI catch-up and match analysis. The replay supplies scores, events and statistics; Gemini turns those facts into a short briefing. This is a simulated replay, not a live score service.
 
----
+**Hosted demo:** [matchlens-demo-us.onrender.com](https://matchlens-demo-us.onrender.com/)
 
-## ⚡ The Viewing Experience
+The featured match is Mumbai Indians vs Royal Challengers Bengaluru (`1529297`). It opens paused at RCB 149/7 after 18 overs, needing 18 from 12 balls.
 
-### Broadcast stage
-- A 16:9 video stage is the main surface. The demo embeds the CSK vs GT final highlights through the **YouTube IFrame Player API**, muted, with the native player chrome hidden.
-- A broadcast-style **score bug** sits over the video: score, overs, chase equation, win probability and the last six balls.
-- Play/pause and seeks are sent to the YouTube player; a bundled CC-licensed cricket clip takes over if the embed cannot load.
-- Play, pause, next ball, jump to the death overs, replay speed and reset live in a slim transport under the player.
-- The **ball timeline** under the transport scrolls to the latest over; tapping a delivery opens the Moment Inspector.
+## Features
 
-### Companion rail
-A collapsible panel beside the video. It never takes over the screen and can be reduced to a 44 px edge tab with `C` or the collapse control.
+- Match library with search, filters and replay availability. The hosted app supports the featured replay; other matches are static previews.
+- Play, pause, next delivery, speed, seeking and reset, with WebSocket score updates.
+- AI catch-up for the full match so far or the interval since a saved viewing checkpoint.
+- Turning Point Explorer with recorded events, before/after scores and delivery navigation.
+- Match Lens assistance and Analyst context: historical precedents, batter/bowler matchups, player context and tactics.
+- Optional Gemini/Groq comparison for the same replay window, independent of the normal Gemini provider.
+- RCB–MI highlights and mapped key-moment clips. Video playback is independent of the score tracker, not frame-accurate ball-by-ball footage.
+- Browser replay sessions: separate browsers have independent state; tabs sharing a browser identity share a session.
 
-**⚡ Normal Mode**
-- Adaptive AI catch-up: "Up to speed" for late joiners and "Since checked" from a saved viewing checkpoint, each with an AI story, progression bullets and a turning point explorer that jumps the replay to the exact delivery.
-- 30-second catch-up: AI headline, a two-line story with an optional "More", the live equation and the turning point.
-- At most one live insight, shown only when the last three balls contain a wicket or boundary (or a very recent pressure swing). It disappears rather than repeating the catch-up.
-- Scoring pulse: last five overs plus powerplay / middle / death totals.
-- Latest over's deliveries, tappable for context.
+## Run locally
 
-**📊 Analyst Mode**
-- Historical match twins with the closest situational precedent and chase win rate.
-- Active batter-vs-bowler matchup from career head-to-head data.
-- Player form for the striker, non-striker and current bowler.
-- High-leverage pivots from the replay.
+Prerequisites: Python 3.12, Node.js 22 and npm. Run the installation commands from the repository root.
 
-Sections are an accordion inside the same rail, so switching modes never resizes or hides the broadcast.
+### Install dependencies
 
-### Synchronisation
-The replay feed is the single source of truth. Play/pause, speed changes and jumps are mirrored to the video transport; score, timeline, insight and catch-up update from the same WebSocket state. Video is capped at 2x while a 5x replay runs. The video is atmosphere, not a frame-accurate reconstruction, and the UI labels the feed as simulated.
+```powershell
+python -m pip install -r backend/requirements.txt
+npm --prefix frontend ci
+```
 
-### The Moment Inspector
-Clicking any ball chip pauses the replay and opens a drawer beside the companion with the delivery, tactical context, leverage explanation, historical note and career head-to-head. Closing it resumes the replay only if it was playing.
+Create a `.env` file in the repository root for AI generation:
 
-### Demo entry point
-On a fresh replay the app opens **paused at over 14 of the chase**, so the first frame already shows a tense equation and a populated catch-up. Press Play to run the simulation.
+```dotenv
+GEMINI_API_KEY=your_gemini_api_key
+# Optional, only for AI Compare:
+GROQ_API_KEY=your_groq_api_key
+```
 
----
+Keep `.env` private; it is excluded from Git. Without a Gemini key, the app can still produce recorded-facts recaps.
 
-## 🛠️ Architecture & Tech Stack
+### Start the backend
 
-- **Data Layer**: Embedded **DuckDB** containing 1,243 IPL matches (2008–2024), 163,532 ball deliveries, 18,599 head-to-head pairs, and 12,754 situational chase checkpoints.
-- **Backend**: **Python (FastAPI)** with async WebSockets for sub-second ball broadcasting.
-- **AI Grounding Layer**: **Google Gemini 2.5 / 1.5 Flash** with Pydantic JSON schemas and offline fallback synthesizer.
-- **Frontend**: **React 19 + Vite** with a broadcast-first layout: video stage, collapsible companion, Lucide icons, existing obsidian/cyan/amber design tokens.
+Open a PowerShell terminal:
 
----
-
-## 🚀 Quick Start Guide
-
-### 1. Start Both Backend & Frontend
-Double-click `start.bat` or run:
-
-```bash
-# Terminal 1: Backend API & WebSocket
+```powershell
+cd D:\dream11_fde
 python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+```
 
-# Terminal 2: Frontend Vite App
-cd frontend
+### Start the frontend
+
+Open a second PowerShell terminal:
+
+```powershell
+cd D:\dream11_fde\frontend
 npm run dev -- --host 127.0.0.1 --port 5173
 ```
 
-Open your browser at **[http://127.0.0.1:5173](http://127.0.0.1:5173)**.
+Open [http://127.0.0.1:5173](http://127.0.0.1:5173). Backend health: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health). Adjust the paths if cloned elsewhere. Keep both terminals open; press `Ctrl+C` in each to stop. On Windows, `start.bat` also starts both processes after dependencies are installed.
 
----
+## Local and hosted operation
 
-## 🎥 Video Sources
+Both versions can run at the same time. The local frontend connects to `127.0.0.1:8000`; the Render build serves the frontend, API, video and WebSocket from one origin. Local edits reach the hosted app only after they are committed, pushed and deployed.
 
-### YouTube highlight feed (demo)
+Each backend has its own replay state and checkpoint storage. If both use the same Gemini key, their AI requests share its quota. `VITE_API_BASE` and `VITE_WS_BASE` override the frontend connection targets when needed.
 
-The stage embeds `https://youtu.be/wuxyKi_Swks` (CSK vs GT final highlights, uploaded by **CricTag**) using YouTube's official IFrame Player API. The video ID is a single constant, `YOUTUBE_VIDEO_ID`, in `frontend/src/App.jsx`; it is mapped to the demo match (`1370353`) and other matches keep the local fallback clip rather than showing unrelated footage. YouTube's terms permit the embeddable player; the upload itself is third-party, so use official or licensed footage for anything beyond an internal demo.
+## Catch-up AI and factual checks
 
-### Official IPL site / JioHotstar
+Catch-up generation is manual. Generate a briefing, then click **Update catch-up** to include new play. The briefing stays pinned to its requested window; repeated requests reuse the saved card.
 
-Neither offers an official iframe player. The IPL video page exposes no embed URL, and both the IPL Terms of Use and JioHotstar's terms prohibit framing or embedding their content. The IPL page can be loaded as a full page in an iframe, but it brings the site header, cookie banner and its own controls — not a clean broadcast feed — so MatchLens does not ship that.
+Python calculates the context window, scores, phase totals and candidate events before calling Gemini. Validation checks event IDs, numeric facts, score pairs, chase targets and event-specific player attribution.
 
-### Local fallback
+The fixes deployed on 9 December 2026:
 
-`frontend/public/broadcast/cricket-action.webm` is a 480p clip of Aythorpe Roding CC v Terling CC by **Acabashi** (Wikimedia Commons), used under **CC BY-SA 4.0**. If YouTube is blocked, unavailable or refuses the embed, the stage switches to this clip and keeps the score bug, transport and companion working. Full attribution is in `frontend/public/broadcast/CREDITS.md`.
+- Distinguish recorded bowling figures such as B Kumar's `3/10` from team scores.
+- Replace an event explanation that fails grounding with that event's recorded facts, then validate the complete recap again. An accurate AI summary can remain visible without retaining the rejected explanation.
 
----
+Invalid summary facts, unknown events and provider failures can still trigger the recorded-facts fallback. Live hosted verification returned accepted Gemini recaps for MI 28/3 at 3.1 overs and 29/3 at 3.3 overs.
 
-## 🧪 Testing
+### Server configuration
 
-Run backend tests:
-```bash
-python -m pytest backend/tests/test_engine.py -v
+| Variable | Purpose / repository default |
+| --- | --- |
+| `GEMINI_API_KEY` | Enables normal Gemini generation |
+| `CATCHUP_GEMINI_MODEL` | Catch-up model; default `gemini-3.5-flash-lite` |
+| `CATCHUP_GEMINI_FALLBACK_MODEL` | Alternative for an unavailable model; default `gemini-3.5-flash` |
+| `CATCHUP_GEMINI_TIMEOUT_SECONDS` | Provider request timeout; default `25` |
+| `GROQ_API_KEY` | Optional AI Compare provider key |
+| `COMPARISON_GROQ_MODEL` | Comparison model; default `openai/gpt-oss-120b` |
+| `DEFAULT_MATCH_ID` | Featured match; default `1529297` |
+| `DEMO_MATCH_ONLY` | Restricts playable replays to the featured match |
+| `CHECKPOINT_DB_PATH` | SQLite checkpoint location |
+| `DUCKDB_PATH` | Historical DuckDB location |
+| `HIGHLIGHTS_VIDEO_PATH` | RCB–MI highlights file location |
+
+These are repository defaults, not a guarantee of provider model availability. Existing process environment values take priority over `.env`.
+
+## Architecture and deployment
+
+- **Frontend:** React, Vite and Lucide icons.
+- **Backend:** FastAPI, Pydantic, WebSockets and an in-process replay engine.
+- **Data:** bundled match JSON, DuckDB historical data and analyst caches; SQLite viewing checkpoints.
+- **AI:** Gemini for normal assistance; Groq for the optional comparison experiment.
+- **Hosting:** the root `Dockerfile` builds the frontend and serves it through FastAPI on Render. Health check: `/api/health`.
+
+The existing Render service uses branch `codex/render-demo` with manual deploys. Pushing alone does not update the hosted app. The container uses one Uvicorn worker because replay/session state lives in memory. Hosted checkpoints use `/tmp` and reset on restart or redeployment; replay sessions reset too. The free service may need time to wake after inactivity.
+
+## Development checks
+
+Install test tools if needed, then run the backend suite:
+
+```powershell
+python -m pip install pytest httpx
+python -m pytest backend/tests -q
 ```
-All 4 test suites cover state calculations, Match Twin vector search, DuckDB head-to-head queries, and replay feed stepping.
 
-Frontend checks:
-```bash
-cd frontend
-npm run build
-npx oxlint src
+Frontend build and lint:
+
+```powershell
+npm --prefix frontend run build
+npm --prefix frontend run lint
 ```
 
----
+## Video sources
 
-## 📂 Documentation
+The featured RCB–MI replay uses the configured highlights file and timestamp mappings. See [key-moment highlights](docs/key_moment_highlights.md) for mapping limits and playback behavior.
 
-Full architectural specifications, data schemas, and the implementation roadmap are in [docs/architecture_and_plan.md](docs/architecture_and_plan.md).
+The older CSK–GT replay (`1370353`) retains its YouTube mapping. Other supported surfaces can use `frontend/public/broadcast/cricket-action.webm`, a clip by Acabashi under CC BY-SA 4.0; attribution is in [broadcast credits](frontend/public/broadcast/CREDITS.md).
 
-The Adaptive AI Match Catch-Up foundation (pipeline, data model, API, guardrails and validation on the 2023 final) is documented in [docs/adaptive_catch_up_phase0.md](docs/adaptive_catch_up_phase0.md).
+## Documentation
+
+- [Architecture and plan](docs/architecture_and_plan.md)
+- [RCB–MI featured demo](docs/rcb_mi_2026_demo_migration.md)
+- [Catch-up pipeline](docs/adaptive_catch_up_phase0.md)
+- [Catch-up window contract](docs/catch_up_window_contract.md)
+- [Grounding and event selection](docs/grounding_and_selection_steps_5_6.md)
+- [Browser session isolation](docs/browser_session_regression.md)
+- [Render deployment](docs/render_deployment.md)
+- [Static match previews](docs/static_match_previews.md)
