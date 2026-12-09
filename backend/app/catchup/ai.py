@@ -40,6 +40,9 @@ HARD RULES
 1. Use ONLY facts in the context. Never invent players, scores, events, history or statistics.
 2. Every number you write must already appear in the context. Do not calculate new numbers.
 3. For key_moments, use the exact "event_id" strings from context.events. Never invent an event id.
+   Each why_it_mattered must use only that event's players, numbers and before/after snapshots.
+   Keep overall player figures and the current equation in the summary or tactical_note.
+   Write bowling figures as "3 wickets for 10 runs", not "3/10"; reserve slash notation for team scores.
 4. Explain WHY a moment mattered using its before/after snapshots; do not merely restate the score.
 5. Keep the tone broadcast-like and calm: no hype, no emoji, no markdown.
 6. respect the requested mode:
@@ -189,6 +192,29 @@ def _number_allowed(token: str, values: Set[float]) -> bool:
     return False
 
 
+def _bowling_figure_spans(text: str, context: MatchContext) -> Set[Tuple[int, int]]:
+    """Recognize recorded wickets/runs only when attributed to that bowler.
+
+    Team scores use runs/wickets, whereas innings.top_bowlers uses the reverse
+    order. Do not whitelist the pair globally: that would accept an invented
+    team score or another bowler's figures using the same two numbers.
+    """
+    spans = set()
+    for innings in context.innings_summaries:
+        for entry in innings.top_bowlers:
+            match = re.fullmatch(r"(.+) (\d+/\d+)", entry)
+            if not match:
+                continue
+            name, figure = match.groups()
+            pattern = (
+                r"(?<!\w)" + re.escape(name)
+                + r"(?:['’]s)?\s+(?:(?:has|had|with|returned|took|figures|of)\s+)*"
+                + r"(?P<figure>" + re.escape(figure) + r")(?![\d/])"
+            )
+            spans.update(m.span("figure") for m in re.finditer(pattern, text, re.I))
+    return spans
+
+
 def validate_narrative(
     narrative: CatchUpNarrative, context: MatchContext
 ) -> NarrativeValidation:
@@ -253,8 +279,10 @@ def validate_narrative(
     scores.update((x.runs, x.wickets) for e in context.events
                   for x in (e.score_before, e.score_after))
     for text in texts:
-        for runs, wickets in re.findall(r"\b(\d+)/(\d+)\b", text):
-            if (int(runs), int(wickets)) not in scores:
+        bowling_spans = _bowling_figure_spans(text, context)
+        for match in re.finditer(r"\b(\d+)/(\d+)\b", text):
+            runs, wickets = match.groups()
+            if match.span() not in bowling_spans and (int(runs), int(wickets)) not in scores:
                 issues.append(f"unverified score pair {runs}/{wickets}")
         for target in re.findall(r"(?:target of|chasing|chase of|chase)\s+(\d+)", text, re.I):
             if context.state_now.target is not None and int(target) != context.state_now.target:
